@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 
@@ -15,12 +15,6 @@ const LoadingPlaceholder = () => (
 );
 
 function App() {
-  useEffect(() => {
-    if (window.location.hash === "#rulebook") {
-      window.location.hash = "#events";
-    }
-  }, []);
-
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-ink">
       {/* Ambient radial glows */}

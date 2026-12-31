@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  BookOpen,
   CalendarDays,
   MapPin,
   Sparkles,

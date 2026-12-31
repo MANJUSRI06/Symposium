@@ -31,5 +31,4 @@ Framework preset: **Vite** (`vercel.json` handles SPA rewrites). Build output is
 
 ## Key Links
 - **Registration:** https://forms.gle/93B2gCwQx7P7Qi9Z7
-- **Rule Book:** replace `rulebookUrl` in `src/data/site.js` with the final PDF URL when available
 - **Brochure:** replace `brochureUrl` in `src/data/site.js`

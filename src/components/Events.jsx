@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, Clock, Info, Users, X } from "lucide-react";
+import { ArrowUpRight, Clock, Info, Users, X } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import { CATEGORIES, EVENTS } from "../data/events";
 import { SITE } from "../data/site";
@@ -185,28 +185,6 @@ const Events = () => {
         </AnimatePresence>
       </motion.div>
 
-      {/* Global rule book callout */}
-      <div className="mt-14 flex flex-col items-center justify-between gap-4 rounded-2xl border border-sky-400/20 bg-white/[0.04] p-6 backdrop-blur-xl sm:flex-row sm:p-7">
-        <div className="text-center sm:text-left">
-          <h3 className="font-display text-lg font-bold text-white">
-            Event Rules &amp; Guidelines
-          </h3>
-          <p className="mt-1 text-sm text-slate-400">
-            Read the official rule book before registering for any event or
-            workshop.
-          </p>
-        </div>
-        <a
-          href={SITE.rulebookUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-ghost w-full flex-shrink-0 sm:w-auto"
-        >
-          <BookOpen className="h-4 w-4" />
-          OPEN RULE BOOK
-        </a>
-      </div>
-
       <AnimatePresence>
         {selectedEvent && (
           <EventModal
@@ -312,24 +290,10 @@ const EventModal = ({ event, onClose }) => {
             </p>
           </div>
 
-          {event.note && (
-            <p className="rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-4 text-xs italic text-amber-200/90">
-              {event.note}
-            </p>
-          )}
         </div>
 
         {/* Footer actions */}
         <div className="flex flex-col gap-3 border-t border-white/10 bg-white/[0.02] p-5 sm:flex-row sm:p-6">
-          <a
-            href={SITE.rulebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost flex-1 !py-3"
-          >
-            <BookOpen className="h-4 w-4" />
-            RULE BOOK
-          </a>
           <a
             href={SITE.registerUrl}
             target="_blank"

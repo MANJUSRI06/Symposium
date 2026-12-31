@@ -10,7 +10,6 @@ export const SITE = {
   dateISO: "2027-01-21T09:00:00+05:30",
   venue: "KIOT Campus, Salem",
   registerUrl: "https://forms.gle/93B2gCwQx7P7Qi9Z7",
-  rulebookUrl: "/rulebook.pdf",
   brochureUrl: "#",
   email: "arivoli2k26@kiot.ac.in",
   departments: ["CSE", "IT", "CSBS", "AND", "AI&DS"],
