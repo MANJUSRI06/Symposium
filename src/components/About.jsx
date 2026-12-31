@@ -1,95 +1,106 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Cpu, Globe, Award, Zap, Mail } from 'lucide-react';
-import SectionWrapper from './SectionWrapper';
+import { Award, GraduationCap, Mail, Sparkles } from "lucide-react";
+import SectionWrapper from "./SectionWrapper";
+import { SITE } from "../data/site";
 
-const About = () => {
-    return (
-        <SectionWrapper id="about">
-            <div className="text-center mb-16">
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    className="text-3xl sm:text-4xl md:text-5xl font-bold font-orbitron mb-4"
-                >
-                    ABOUT
-                </motion.h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-neon-blue to-neon-purple mx-auto mb-12 rounded-full"></div>
+const ACCREDITATIONS = [
+  { image: "/NAAC.png", label: "NAAC A Grade" },
+  { image: "/nba-logo.png", label: "NBA" },
+  { image: "/idealab.png", label: "Idea Lab" },
+  { image: "/istart.png", label: "iStart" },
+  { image: "/IIC.png", label: "Institution’s Innovation Council" },
+  { image: "/ICTA.png", label: "ICT Academy" },
+  { image: "/iste-logo.png", label: "ISTE" },
+  { image: "/IEEE.png", label: "IEEE" },
+];
+
+const About = () => (
+  <SectionWrapper id="about">
+    <div className="mx-auto mb-12 max-w-2xl text-center">
+      <p className="section-kicker">Who We Are</p>
+      <h2 className="mt-3 font-display text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
+        About <span className="text-gradient">ARIVOLI'26</span>
+      </h2>
+    </div>
+
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+      <div className="glass-card glass-card-hover p-7 sm:p-8">
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-glow">
+          <Sparkles className="h-6 w-6" />
+        </div>
+        <h3 className="font-display text-xl font-bold text-white">
+          ARIVOLI'26
+        </h3>
+        <p className="mt-3 text-justify text-sm leading-relaxed text-slate-400 sm:text-base">
+          ARIVOLI'26 is a National Level Technical Symposium designed to
+          showcase the future of technology. It serves as a platform for
+          students to exhibit their innovative ideas, technical skills, and
+          creativity through a curated line-up of technical events, hands-on
+          workshops and non-technical challenges.
+        </p>
+      </div>
+
+      <div className="glass-card glass-card-hover p-7 sm:p-8">
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-glow">
+          <GraduationCap className="h-6 w-6" />
+        </div>
+        <h3 className="font-display text-xl font-bold text-white">
+          Knowledge Institute of Technology
+        </h3>
+        <p className="mt-3 text-justify text-sm leading-relaxed text-slate-400 sm:text-base">
+          Knowledge Institute of Technology (KIOT), Salem, is a premier
+          institution approved by AICTE and affiliated with Anna University.
+          Accredited with NAAC ‘A’ Grade and NBA, KIOT is an autonomous
+          institution committed to quality and innovation in engineering
+          education.
+        </p>
+      </div>
+    </div>
+
+    {/* Accreditation strip */}
+    <div className="glass-card mt-10 overflow-hidden p-6 sm:p-8">
+      <div className="mb-6 flex items-center justify-center gap-2 text-center">
+        <Award className="h-4 w-4 text-sky-400" />
+        <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
+          Accreditations &amp; Recognitions
+        </p>
+      </div>
+
+      <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-ink/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-ink/90 to-transparent" />
+        <div className="flex w-max animate-marquee gap-3 pr-3">
+          {[...ACCREDITATIONS, ...ACCREDITATIONS].map((item, index) => (
+            <div
+              key={`${item.label}-${index}`}
+              className="flex w-36 flex-shrink-0 flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5 sm:w-44"
+            >
+              <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-white p-2 sm:h-20 sm:w-20">
+                <img
+                  loading="lazy"
+                  src={item.image}
+                  alt={item.label}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <span className="text-center text-xs font-semibold leading-tight text-slate-300">
+                {item.label}
+              </span>
             </div>
+          ))}
+        </div>
+      </div>
+    </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20 relative">
-                {/* Connecting Line for Desktop */}
-                <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-px bg-neon-blue/30"></div>
-
-                <div className="glass-card p-8 neon-border relative group">
-                    <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-neon-blue rounded-tl-lg"></div>
-                    <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-neon-blue rounded-br-lg"></div>
-
-                    <h3 className="text-2xl font-bold font-orbitron text-neon-blue mb-4 flex items-center">
-                        <Zap className="mr-3" /> ARIVOLI'26
-                    </h3>
-                    <p className="text-gray-300 leading-relaxed font-inter text-justify">
-                        ARIVOLI'26 is a National Level Technical Symposium designed to showcase the future of technology.
-                        It serves as a platform for students to exhibit their innovative ideas, technical skills, and creativity
-                        through various technical and non-technical events.
-                    </p>
-                </div>
-
-                <div className="glass-card p-8 border-neon-purple/50 relative group">
-                    <h3 className="text-2xl font-bold font-orbitron text-neon-purple mb-4 flex items-center">
-                        <Award className="mr-3" /> KIOT
-                    </h3>
-                    <p className="text-gray-300 leading-relaxed font-inter text-justify">
-                        Knowledge Institute of Technology (KIOT), Salem, is a premier institution approved by AICTE and affiliated with Anna University. Accredited with NAAC ‘A’ Grade and NBA, KIOT is an autonomous institution committed to quality and innovation in engineering education.
-                    </p>
-                </div>
-            </div>
-
-            {/* Accreditation Marquee Section */}
-            <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-10">
-                {/* Visual Fades for a premium look */}
-
-                {/* The Marquee Container */}
-                <div className="flex w-max whitespace-nowrap animate-marquee">
-                    {[
-                        { image: "/NAAC.png", highlight: "NAAC A", },
-                        { image: "/nba-logo.png", highlight: "NBA", },
-                        { image: "/idealab.png", highlight: "IDEALAB", },
-                        { image: "/istart.png", highlight: "ISTART", },
-                        { image: "/IIC.png", highlight: "INSTITUTION'S INNOVATION COUNCIL", },
-                        { image: "/ICTA.png", highlight: "ICTACADEMY", },
-                        { image: "/iste-logo.png", highlight: "ISTE", },
-                        { image: "/IEEE.png", highlight: "IEEE", }
-                    ].map((item, index) => (
-                        <div
-                            key={index}
-                            className="inline-flex flex-col items-center justify-start w-[240px] sm:w-[320px] px-6 flex-shrink-0 h-full">
-                            <div className="w-24 h-24 sm:w-32 sm:h-32 bg-white border-4 border-[#00d4ff] rounded-full mb-6 relative z-10 flex items-center justify-center overflow-hidden shadow-[0_0_25px_rgba(0,212,255,0.6)] group-hover:shadow-[0_0_35px_rgba(0,212,255,0.8)] transition-all duration-300">
-                                <img
-                                    loading="lazy"
-                                    src={item.image}
-                                    alt={item.highlight}
-                                    className="w-[85%] h-[85%] object-contain p-2"
-                                />
-                            </div>
-                            <h4 className="w-full text-base sm:text-xl font-bold font-orbitron text-white text-center whitespace-normal leading-tight tracking-wide">{item.highlight}</h4>
-                            <p className="text-gray-400 text-[10px] sm:text-sm font-inter text-center font-medium leading-tight mt-2">{item.sub}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            <div className="mt-20 text-center">
-                <a
-                    href="mailto:arivoli2k26@kiot.ac.in"
-                    className="inline-flex items-center gap-3 text-neon-blue font-orbitron text-lg sm:text-xl font-bold transition-colors duration-300"
-                >
-                    <Mail className="w-6 h-6" />
-                    arivoli2k26@kiot.ac.in
-                </a>
-            </div>
-        </SectionWrapper>
-    );
-};
+    <div className="mt-10 flex justify-center">
+      <a
+        href={`mailto:${SITE.email}`}
+        className="inline-flex items-center gap-2.5 rounded-full border border-sky-400/25 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-sky-300 backdrop-blur-md transition-colors hover:border-sky-400/60 hover:bg-sky-400/10"
+      >
+        <Mail className="h-4 w-4" />
+        {SITE.email}
+      </a>
+    </div>
+  </SectionWrapper>
+);
 
 export default About;

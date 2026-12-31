@@ -1,134 +1,148 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Cpu } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { NAV_LINKS, SITE } from "../data/site";
 
 const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false);
-    const [isOpen, setIsOpen] = useState(false);
-    const [activeLink, setActiveLink] = useState('Home');
+  const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeId, setActiveId] = useState("home");
 
-    const navLinks = [
-        { name: 'Home', href: '#' },
-        { name: 'Events', href: '#events' },
-        { name: 'Schedule', href: '#schedule' },
-        { name: 'About', href: '#about' },
-        { name: 'Contact', href: '#contact' },
-    ];
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            const isScrolled = window.scrollY > 20;
-            if (isScrolled !== scrolled) {
-                setScrolled(isScrolled);
-            }
+      const probe = window.innerHeight * 0.35;
+      let current = "home";
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el && el.getBoundingClientRect().top <= probe) current = link.id;
+      }
+      setActiveId(current);
+    };
 
-            // Active link detection
-            const sections = navLinks.map(link => link.name);
-            for (const section of sections) {
-                const element = document.getElementById(section.toLowerCase());
-                if (element) {
-                    const rect = element.getBoundingClientRect();
-                    if (rect.top <= 100 && rect.bottom >= 100) {
-                        setActiveLink(section);
-                        break;
-                    }
-                }
-            }
-        };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [scrolled]); // Removed activeLink from dependency array to avoid unnecessary re-renders
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
-    return (
-        <nav
-            className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'py-2 bg-bg-dark/90 backdrop-blur-md border-b border-white/5 shadow-[0_4px_30px_rgba(0,212,255,0.1)]' : 'py-4 bg-transparent'
-                }`}
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || isOpen
+          ? "border-b border-sky-400/15 bg-ink/80 py-2.5 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent py-4"
+      }`}
+    >
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a
+          href="#home"
+          className="flex items-center gap-3"
+          aria-label="ARIVOLI'26 — Home"
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between">
-                    <div className="flex-shrink-0 flex items-center">
-                        <img
-                            src="/kiot-header.png"
-                            alt="Knowledge Institute of Technology"
-                            className="h-10 sm:h-12 md:h-14 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
-                        />
-                    </div>
+          <img
+            src="/kiot-header.png"
+            alt="Knowledge Institute of Technology"
+            className="h-9 w-auto object-contain sm:h-11"
+          />
+          <span className="hidden h-8 w-px bg-sky-400/25 sm:block" />
+          <span className="hidden font-display text-sm font-bold tracking-[0.2em] text-white sm:block">
+            ARIVOLI<span className="text-sky-400">'26</span>
+          </span>
+        </a>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:block">
-                        <div className="ml-10 flex items-baseline space-x-8">
-                            {navLinks.map((link) => (
-                                <a
-                                    key={link.name}
-                                    href={link.href}
-                                    className={`relative px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 ${activeLink === link.name
-                                        ? 'text-neon-blue drop-shadow-[0_0_5px_rgba(0,212,255,0.5)]'
-                                        : 'text-gray-300 hover:text-white hover:drop-shadow-[0_0_5px_rgba(255,255,255,0.3)]'
-                                        }`}
-                                >
-                                    <span className="relative z-10">{link.name}</span>
-                                    {activeLink === link.name && (
-                                        <motion.div
-                                            layoutId="active-nav"
-                                            className="absolute bottom-0 left-0 w-full h-0.5 bg-neon-blue shadow-[0_0_10px_#00d4ff]"
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            transition={{ duration: 0.3 }}
-                                        />
-                                    )}
-                                </a>
-                            ))}
-                            <a
-                                href="https://docs.google.com/forms/d/e/1FAIpQLSdA9IrRGBZuqQe8oioE-fbSp9CK9H4hYyGi_2HjGw0d2VenEA/viewform?usp=header"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="ml-4 px-6 py-2 bg-transparent border border-neon-blue text-neon-blue font-orbitron font-bold rounded-lg transition-all duration-300 shadow-[0_0_10px_rgba(0,212,255,0.2)] hover:bg-neon-blue/10 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)]"
-                            >
-                                REGISTER
-                            </a>
-                        </div>
-                    </div>
+        {/* Desktop links */}
+        <div className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                activeId === link.id
+                  ? "text-sky-300"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              {link.label}
+              {activeId === link.id && (
+                <motion.span
+                  layoutId="nav-active"
+                  className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-sky-400"
+                />
+              )}
+            </a>
+          ))}
+          <a
+            href={SITE.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary ml-4 !px-5 !py-2.5 !text-xs"
+          >
+            REGISTER
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
 
-                    {/* Mobile Menu Button */}
-                    <div className="md:hidden">
-                        <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-neon-blue transition-colors"
-                        >
-                            {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
-                        </button>
-                    </div>
-                </div>
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((v) => !v)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          className="inline-flex items-center justify-center rounded-lg border border-sky-400/20 bg-white/[0.04] p-2 text-slate-200 transition-colors hover:border-sky-400/50 md:hidden"
+        >
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      {/* Mobile panel */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-sky-400/10 bg-ink/95 backdrop-blur-xl md:hidden"
+          >
+            <div className="space-y-1 px-4 pb-5 pt-3">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                    activeId === link.id
+                      ? "bg-sky-400/10 text-sky-300"
+                      : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href={SITE.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="btn-primary mt-3 w-full"
+              >
+                REGISTER NOW
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
-
-            {/* Mobile Navigation Panel */}
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-bg-dark/95 backdrop-blur-xl border-b border-white/10 overflow-hidden"
-                    >
-                        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                            {navLinks.map((link) => (
-                                <a
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={() => setIsOpen(false)}
-                                    className="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-white/5 border-l-2 border-transparent hover:border-neon-blue transition-all duration-300 pl-4"
-                                >
-                                    {link.name}
-                                </a>
-                            ))}
-
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </nav>
-    );
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 };
 
 export default Navbar;

@@ -1,69 +1,50 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: [
-        "./index.html",
-        "./src/**/*.{js,ts,jsx,tsx}",
-    ],
-    theme: {
-        extend: {
-            screens: {
-                'xs': '480px',
-            },
-            colors: {
-                neon: {
-                    blue: '#00d4ff',
-                    purple: '#4a90d9',
-                    pink: '#ff00ff',
-                    green: '#0aff00',
-                    gold: '#ffd700',
-                    coral: '#ff6b6b'
-                },
-                bg: {
-                    dark: '#0a1628',
-                    card: 'rgba(255, 255, 255, 0.05)',
-                    overlay: 'rgba(10, 22, 40, 0.8)'
-                },
-                accent: {
-                    DEFAULT: '#00d4ff',
-                    hover: '#4dd9ff'
-                }
-            },
-            fontFamily: {
-                orbitron: ['Orbitron', 'sans-serif'],
-                inter: ['Inter', 'sans-serif'],
-            },
-            animation: {
-                'spin-slow': 'spin 8s linear infinite',
-                'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                'float': 'float 6s ease-in-out infinite',
-                'glow': 'glow 2s ease-in-out infinite alternate',
-                'progress': 'progress 2s ease-in-out infinite',
-                'marquee': 'marquee 15s linear infinite',
-                'scroll-left-180': 'scroll-left-180 10s linear infinite',
-            },
-            keyframes: {
-                float: {
-                    '0%, 100%': { transform: 'translateY(0)' },
-                    '50%': { transform: 'translateY(-20px)' },
-                },
-                glow: {
-                    'from': { boxShadow: '0 0 10px #00d4ff, 0 0 20px #00d4ff' },
-                    'to': { boxShadow: '0 0 20px #00d4ff, 0 0 30px #00d4ff' }
-                },
-                progress: {
-                    '0%': { transform: 'translateX(-100%)' },
-                    '100%': { transform: 'translateX(100%)' }
-                },
-                marquee: {
-                    '0%': { transform: 'translateX(-50%)' },
-                    '100%': { transform: 'translateX(0)' }
-                },
-                'scroll-left-180': {
-                    '0%': { transform: 'translateX(0)' },
-                    '100%': { transform: 'translateX(-180px)' },
-                },
-            }
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        ink: {
+          DEFAULT: "#030712",
+          deep: "#060D1F",
+          line: "rgba(148, 163, 184, 0.12)",
         },
+      },
+      fontFamily: {
+        display: ["Orbitron", "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+      },
+      backgroundImage: {
+        "brand-gradient":
+          "linear-gradient(135deg, #38BDF8 0%, #2563EB 50%, #4F46E5 100%)",
+      },
+      boxShadow: {
+        glow: "0 0 24px -4px rgba(56, 189, 248, 0.45)",
+        "glow-lg": "0 0 60px -12px rgba(37, 99, 235, 0.55)",
+        glass: "inset 0 1px 0 0 rgba(255, 255, 255, 0.08)",
+      },
+      animation: {
+        marquee: "marquee 48s linear infinite",
+        "pulse-glow": "pulseGlow 6s ease-in-out infinite",
+        "spin-slow": "spin 14s linear infinite",
+      },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        pulseGlow: {
+          "0%, 100%": {
+            opacity: "0.45",
+            transform: "translate3d(0,0,0) scale(1)",
+          },
+          "50%": {
+            opacity: "0.8",
+            transform: "translate3d(0,-3%,0) scale(1.08)",
+          },
+        },
+      },
     },
-    plugins: [],
-}
+  },
+  plugins: [],
+};

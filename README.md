@@ -1,47 +1,35 @@
-# ARIVOLI'26 - Technical Symposium Website
+# ARIVOLI'26 – National Level Technical Symposium
 
-This is the official website for **ARIVOLI'26**, a National Level Technical Symposium hosted by **Knowledge Institute of Technology, Salem**.
+Official website for **ARIVOLI'26**, hosted by **Knowledge Institute of Technology (KIOT), Salem** on **January 21, 2027**.
 
-## 🚀 Tech Stack
-- **React + Vite** (Frontend)
-- **Tailwind CSS** (Styling)
-- **Framer Motion** (Animations)
-- **Lucide React** (Icons)
+## Tech Stack
+- **React + Vite**
+- **Tailwind CSS**
+- **Framer Motion**
+- **Lucide React**
 
-## 🛠️ How to Run Locally
+## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-1. **Install Dependencies:**
-   ```bash
-   npm install
-   ```
+## Production Build
+```bash
+npm run build
+npm run preview
+```
 
-2. **Start Development Server:**
-   ```bash
-   npm run dev
-   ```
+## Deployment (Vercel)
+Framework preset: **Vite** (`vercel.json` handles SPA rewrites). Build output is `dist/`.
 
-3. **Build for Production:**
-   ```bash
-   npm run build
-   ```
+## Project Structure
+- `src/components/` – Navbar, Hero, Events (with detail modal), Schedule, About, Contact, Footer
+- `src/data/` – `site.js` (links, date, CTA) and `events.js` (13 events & categories)
+- `src/index.css` – Tailwind layers + glassmorphism design system
+- `public/` – Logos, college accreditations, hero art and brochure
 
-## 🌍 Deployment on Vercel
-
-1. **Push code to GitHub.**
-2. **Import project into Vercel.**
-3. **Select 'Vite' as the framework** (it usually auto-detects).
-4. **Deploy!**
-
-The project includes a `vercel.json` for proper rewrites if needed, though Vite on Vercel works out of the box mostly.
-
-## 📁 Project Structure
-
-- `src/components/`: Reusable UI sections (Hero, About, Events, etc.)
-- `src/App.jsx`: Main entry point with layout.
-- `src/index.css`: Global styles & Tailwind directives.
-- `public/`: Static assets like images and arivoli2k26.
-
-## ✨ Features
-- **Modern Futuristic UI**: Neon theme, glassmorphism, smooth animations.
-- **Responsive**: Works on all devices (Mobile First).
-- **Interactive**: Tabs for events, smooth scrolling, hover effects.
+## Key Links
+- **Registration:** https://forms.gle/93B2gCwQx7P7Qi9Z7
+- **Rule Book:** replace `rulebookUrl` in `src/data/site.js` with the final PDF URL when available
+- **Brochure:** replace `brochureUrl` in `src/data/site.js`

@@ -1,184 +1,193 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronRight, Calendar, MapPin, Download, Bot } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
+import { SITE } from "../data/site";
+
+const getRemaining = (target) => {
+  const diff = Math.max(0, target - Date.now());
+  return {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff % 86400000) / 3600000),
+    minutes: Math.floor((diff % 3600000) / 60000),
+    seconds: Math.floor((diff % 60000) / 1000),
+  };
+};
+
+const CountdownUnit = ({ value, label }) => (
+  <div className="flex flex-col items-center">
+    <div className="glass-card flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
+      <span className="font-display text-2xl font-bold text-white sm:text-3xl">
+        {String(value).padStart(2, "0")}
+      </span>
+    </div>
+    <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 sm:text-xs">
+      {label}
+    </span>
+  </div>
+);
 
 const Hero = () => {
-    const [timeLeft, setTimeLeft] = useState({
-        days: 0,
-        hours: 0,
-        minutes: 0,
-        seconds: 0
-    });
+  const target = new Date(SITE.dateISO).getTime();
+  const [timeLeft, setTimeLeft] = useState(() => getRemaining(target));
 
-    useEffect(() => {
-        // Target date: Feb 13, 2026
-        const targetDate = new Date('2026-02-13T00:00:00').getTime();
+  useEffect(() => {
+    const id = setInterval(() => setTimeLeft(getRemaining(target)), 1000);
+    return () => clearInterval(id);
+  }, [target]);
 
-        const interval = setInterval(() => {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
+  return (
+    <section
+      id="home"
+      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28 sm:pt-32"
+    >
+      {/* Decorative orbs */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full bg-sky-500/20 blur-[110px] sm:h-96 sm:w-96" />
+        <div className="absolute -bottom-24 left-[-10%] h-[420px] w-[420px] rounded-full bg-indigo-600/10 blur-[130px]" />
+        <div className="absolute right-[-6%] top-1/4 hidden h-[360px] w-[360px] rounded-full bg-sky-500/10 blur-[120px] lg:block" />
+      </div>
 
-            if (distance < 0) {
-                clearInterval(interval);
-                return;
-            }
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-6 flex flex-wrap items-center justify-center gap-2.5"
+          >
+            <span className="chip">
+              <Sparkles className="h-3.5 w-3.5" />
+              National Level Technical Symposium
+            </span>
+          </motion.div>
 
-            setTimeLeft({
-                days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-                hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-                minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-                seconds: Math.floor((distance % (1000 * 60)) / 1000)
-            });
-        }, 1000);
+          <motion.img
+            src="/arivoli-logo.png"
+            alt="ARIVOLI'26"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="h-auto w-full max-w-[340px] object-contain drop-shadow-[0_0_40px_rgba(56,189,248,0.35)] sm:max-w-[560px] lg:max-w-[680px]"
+          />
 
-        return () => clearInterval(interval);
-    }, []);
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-5 flex items-center gap-3"
+          >
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky-400/60" />
+            <span className="font-display text-sm font-bold tracking-[0.35em] text-sky-300 sm:text-base">
+              2K&apos;27
+            </span>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-sky-400/60" />
+          </motion.div>
 
-    const TimeUnit = ({ value, label }) => (
-        <div className="flex flex-col items-center mx-2 sm:mx-4">
-            <div className="relative">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-bg-card backdrop-blur-md rounded-lg border border-neon-blue/30 flex items-center justify-center shadow-[0_0_15px_rgba(0,212,255,0.1)]">
-                    <span className="text-2xl sm:text-3xl font-orbitron font-bold text-white neon-text">{value < 10 ? `0${value}` : value}</span>
-                </div>
-                <div className="absolute top-0 left-0 w-full h-full border border-neon-blue rounded-lg opacity-20 animate-pulse"></div>
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="sr-only"
+          >
+            ARIVOLI'27 – National Level Technical Symposium
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
+          >
+            Where <span className="font-semibold text-sky-300">Innovation</span>{" "}
+            meets{" "}
+            <span className="font-semibold text-indigo-300">Intelligence</span>{" "}
+            — a celebration of technology, creativity and problem-solving hosted
+            by KIOT, Salem.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+          >
+            <span className="w-full text-center text-[10px] font-display uppercase tracking-[0.25em] text-slate-500 sm:w-auto">
+              Hosted by
+            </span>
+            {SITE.departments.map((dept) => (
+              <span
+                key={dept}
+                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-display text-xs font-bold tracking-widest text-slate-200 sm:text-sm"
+              >
+                {dept}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center"
+          >
+            <div className="glass-card flex items-center gap-3 px-5 py-3">
+              <CalendarDays className="h-5 w-5 flex-shrink-0 text-sky-400" />
+              <span className="font-display text-sm font-bold tracking-wide text-white">
+                {SITE.dateLabel}
+              </span>
             </div>
-            <span className="text-xs sm:text-sm text-gray-400 mt-2 font-inter uppercase tracking-wider">{label}</span>
+            <div className="glass-card flex items-center gap-3 px-5 py-3">
+              <MapPin className="h-5 w-5 flex-shrink-0 text-indigo-400" />
+              <span className="font-display text-sm font-bold tracking-wide text-white">
+                {SITE.venue}
+              </span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-8 flex items-center justify-center gap-3 sm:gap-5"
+          >
+            <CountdownUnit value={timeLeft.days} label="Days" />
+            <CountdownUnit value={timeLeft.hours} label="Hours" />
+            <CountdownUnit value={timeLeft.minutes} label="Mins" />
+            <CountdownUnit value={timeLeft.seconds} label="Secs" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+          >
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              href={SITE.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              REGISTER NOW
+              <ArrowUpRight className="h-4 w-4" />
+            </motion.a>
+          </motion.div>
+
+          <p className="mt-8 text-xs text-slate-500">
+            {SITE.college} · {SITE.venue}
+          </p>
         </div>
-    );
-
-    return (
-        <section id="home" className="relative min-h-screen flex items-center justify-center pt-12 md:pt-16 overflow-hidden">
-            {/* Robot Image - Background */}
-
-
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-
-
-
-                <div className="flex flex-col items-center mb-8 relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="flex items-center justify-center flex-wrap"
-                    >
-                        <img
-                            src="/arivoli-logo.png"
-                            alt="ARIVOLI '26"
-                            className="w-full max-w-[90vw] md:max-w-4xl h-auto object-contain drop-shadow-[0_0_20px_rgba(0,212,255,0.3)]"
-                        />
-                    </motion.div>
-
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.6 }}
-                        className="mt-4 sm:mt-6 text-xs sm:text-base md:text-lg lg:text-xl font-orbitron font-bold text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-blue tracking-[0.15em] sm:tracking-[0.2em] text-center px-4 max-w-4xl mx-auto"
-                        style={{ textShadow: '0 0 10px rgba(0, 212, 255, 0.3)' }}>
-                        NATIONAL LEVEL TECHNICAL SYMPOSIUM 2K'26
-                    </motion.h2>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.8 }}
-                        className="mt-4 flex flex-col items-center gap-2"
-                    >
-                        <span className="text-[10px] sm:text-xs font-orbitron text-neon-blue tracking-widest uppercase opacity-80">
-                            HOSTED BY THE DEPARTMENTS OF
-                        </span>
-                        <div className="flex flex-wrap justify-center gap-2 sm:gap-8 items-center">
-                            {['CSE', 'IT', 'CSBS', 'AND', 'AI&DS'].map((dept, idx) => (
-                                <React.Fragment key={dept}>
-                                    <span className="text-white font-orbitron font-bold text-sm sm:text-lg tracking-widest hover:text-neon-blue transition-colors cursor-default neon-text-small">
-                                        {dept}
-                                    </span>
-                                    {idx !== 3 && (
-                                        <span className="w-1 h-1 rounded-full bg-neon-blue/40 shadow-[0_0_5px_rgba(0,212,255,0.5)]"></span>
-                                    )}
-                                </React.Fragment>
-                            ))}
-                        </div>
-                    </motion.div>
-                </div>
-
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 0.4 }}
-                    className="text-base sm:text-lg text-gray-300 max-w-2xl mb-6 font-inter leading-relaxed"
-                >
-                    Experience the convergence of <span className="text-neon-purple font-bold">Innovation</span> and <span className="text-neon-blue font-bold">Intelligence</span>.
-                    <p>Join us for the ultimate tech fest hosted by KIOT.</p>
-                </motion.p>
-
-                {/* Event Details - Enhanced Visibility */}
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.5 }}
-                    className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-8"
-                >
-                    <div className="flex items-center px-6 py-3 bg-white/5 backdrop-blur-md rounded-2xl border border-neon-blue/20 hover:border-neon-blue/50 transition-all duration-300 group shadow-[0_0_10px_rgba(0,212,255,0.1)]">
-                        <div className="p-1.5 mr-3 bg-neon-blue/10 rounded-lg group-hover:bg-neon-blue/20 transition-colors">
-                            <Calendar className="w-5 h-5 text-neon-blue shadow-[0_0_10px_rgba(0,212,255,0.5)]" />
-                        </div>
-                        <span className="text-white font-orbitron font-bold text-sm sm:text-base tracking-wider">February 13, 2026</span>
-                    </div>
-
-                    <div className="flex items-center px-6 py-3 bg-white/5 backdrop-blur-md rounded-2xl border border-neon-blue/20 hover:border-neon-blue/50 transition-all duration-300 group shadow-[0_0_10px_rgba(0,212,255,0.1)]">
-                        <div className="p-1.5 mr-3 bg-neon-blue/10 rounded-lg group-hover:bg-neon-blue/20 transition-colors">
-                            <MapPin className="w-5 h-5 text-neon-blue shadow-[0_0_10px_rgba(0,212,255,0.5)]" />
-                        </div>
-                        <span className="text-white font-orbitron font-bold text-sm sm:text-base tracking-wider">KIOT Campus, Salem</span>
-                    </div>
-                </motion.div>
-
-                {/* Countdown Timer */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.6 }}
-                    className="flex flex-wrap justify-center mb-8"
-                >
-                    <TimeUnit value={timeLeft.days} label="Days" />
-                    <TimeUnit value={timeLeft.hours} label="Hours" />
-                    <TimeUnit value={timeLeft.minutes} label="Mins" />
-                    <TimeUnit value={timeLeft.seconds} label="Secs" />
-                </motion.div>
-
-                {/* CTAs */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.8 }}
-                    className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto"
-                >
-                    <a
-                        href="https://docs.google.com/forms/d/e/1FAIpQLSdA9IrRGBZuqQe8oioE-fbSp9CK9H4hYyGi_2HjGw0d2VenEA/viewform?usp=header"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative px-8 py-4 bg-neon-blue text-black font-bold font-orbitron rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,212,255,0.4)]"
-                    >
-                        <span className="relative flex items-center justify-center">
-                            REGISTER NOW <ChevronRight className="ml-2 w-5 h-5" />
-                        </span>
-                    </a>
-
-                    <a
-                        href="/arivoli2k26.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative px-8 py-4 bg-transparent border border-white/20 text-white font-bold font-orbitron rounded-xl overflow-hidden hover:bg-white/5 transition-all"
-                    >
-                        <span className="relative flex items-center justify-center">
-                            DOWNLOAD BROCHURE <Download className="ml-2 w-5 h-5" />
-                        </span>
-                    </a>
-                </motion.div>
-            </div>
-        </section>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default Hero;

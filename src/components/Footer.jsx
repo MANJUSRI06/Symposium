@@ -1,91 +1,114 @@
-import React from 'react';
-import { Github, Twitter, Linkedin, Mail, MapPin, Phone, Heart } from 'lucide-react';
+import { ArrowUpRight, Heart, Linkedin, Mail, MapPin } from "lucide-react";
+import { NAV_LINKS, SITE } from "../data/site";
 
-const Footer = () => {
-    return (
-        <footer className="border-t border-white/10 pt-16 pb-8 relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-neon-blue to-transparent opacity-50"></div>
-            <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-neon-purple/10 rounded-full blur-[100px]"></div>
-            <div className="absolute top-20 -left-20 w-60 h-60 bg-neon-blue/5 rounded-full blur-[80px]"></div>
+const Footer = () => (
+  <footer className="relative overflow-hidden border-t border-sky-400/15 pb-8 pt-16">
+    <div className="pointer-events-none absolute left-1/2 top-0 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+    <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blue-600/10 blur-[100px]" />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12 text-center md:text-left">
-                    {/* Brand Section */}
-                    <div className="space-y-4">
-                        <div className="flex items-center justify-center md:justify-start">
-                            <span className="font-orbitron font-bold text-2xl tracking-wider text-white">
-                                ARIVOLI<span className="text-neon-blue">'26</span>
-                            </span>
-                        </div>
-                        <p className="text-gray-400 text-sm leading-relaxed font-inter">
-                            A National Level Technical Symposium hosted by the Departments of CSE, IT, CSBS AND AI&DS. Unleash your potential in the era of Technical World.
-                        </p>
-                        <div className="flex space-x-4 pt-2 justify-center md:justify-start">
-                            <a
-                                href="https://www.linkedin.com/school/infokiot/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:text-neon-blue hover:bg-white/10 transition-all duration-300 border border-transparent hover:border-neon-blue/30 shadow-sm hover:shadow-[0_0_10px_rgba(0,212,255,0.2)]"
-                            >
-                                <Linkedin size={18} />
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* Quick Links */}
-                    <div>
-                        <h3 className="text-lg font-orbitron font-bold text-white mb-6 border-l-4 border-neon-blue pl-3">Quick Links</h3>
-                        <ul className="space-y-3">
-                            {[
-                                { name: 'Home', href: '#home' },
-                                { name: 'Events', href: '#events' },
-                                { name: 'Schedule', href: '#schedule' },
-                                { name: 'About', href: '#about' },
-                                { name: 'Contact', href: '#contact' }
-                            ].map((item) => (
-                                <li key={item.name}>
-                                    <a href={item.href} className="text-gray-400 hover:text-neon-blue transition-colors duration-300 flex items-center group font-inter text-sm">
-                                        <span className="w-1.5 h-1.5 bg-neon-blue rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                                        {item.name}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-
-
-                    {/* Contact Info */}
-                    <div>
-                        <h3 className="text-lg font-orbitron font-bold text-white mb-6 border-l-4 border-neon-blue pl-3">Contact Us</h3>
-                        <ul className="space-y-4">
-                            <li className="flex items-start">
-                                <MapPin className="text-neon-blue w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                                <span className="text-gray-400 text-sm font-inter">
-                                    Knowledge Institute of Technology,<br />
-                                    Kakapalayam (PO), Salem - 637 504.
-                                </span>
-                            </li>
-                            <li className="flex items-center">
-                                <Mail className="text-neon-blue w-5 h-5 mr-3 flex-shrink-0" />
-                                <a href="mailto:arivoli2k26@kiot.ac.in" className="text-gray-400 text-sm font-inter hover:text-neon-blue transition-colors">arivoli2k26@kiot.ac.in</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-gray-500 text-sm mb-4 md:mb-0 font-inter">
-                        © 2026 ARIVOLI. All rights reserved.
-                    </p>
-                    <div className="flex items-center text-sm text-gray-500 font-inter">
-                        <span>Designed with <Heart className="inline w-4 h-4 text-neon-pink mx-1 animate-pulse" /> by <span className="text-neon-blue font-bold">K</span><span className="text-white font-bold">I</span><span className="text-neon-blue font-bold">O</span><span className="text-white font-bold">T</span></span>
-                    </div>
-                </div>
+    <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mb-12 grid grid-cols-1 gap-10 text-center md:grid-cols-3 md:text-left">
+        {/* Brand */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-center gap-3 md:justify-start">
+            <img
+              src="/kiot-logo.png"
+              alt="Knowledge Institute of Technology logo"
+              className="h-12 w-auto object-contain"
+            />
+            <div>
+              <div className="font-display text-xl font-bold tracking-wider text-white">
+                ARIVOLI<span className="text-sky-400">'26</span>
+              </div>
+              <div className="text-[11px] uppercase tracking-[0.2em] text-slate-500">
+                Jan 21, 2027 · KIOT Salem
+              </div>
             </div>
-        </footer>
-    );
-};
+          </div>
+          <p className="text-sm leading-relaxed text-slate-400">
+            A National Level Technical Symposium hosted by the Departments of
+            CSE, IT, CSBS, AND and AI&amp;DS. Unleash your potential in the era
+            of the technical world.
+          </p>
+          <div className="flex justify-center gap-3 pt-1 md:justify-start">
+            <a
+              href="https://www.linkedin.com/school/infokiot/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KIOT on LinkedIn"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/20 bg-white/[0.04] text-slate-300 transition-colors hover:border-sky-400/60 hover:text-sky-300"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a
+              href={SITE.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Register for ARIVOLI'26"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/20 bg-white/[0.04] text-slate-300 transition-colors hover:border-sky-400/60 hover:text-sky-300"
+            >
+              <ArrowUpRight className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Quick links */}
+        <div>
+          <h3 className="mb-5 font-display text-sm font-bold uppercase tracking-[0.2em] text-white">
+            Quick Links
+          </h3>
+          <ul className="space-y-2.5">
+            {NAV_LINKS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  <span className="h-1 w-1 rounded-full bg-sky-400/50 transition-all group-hover:w-2 group-hover:bg-sky-400" />
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h3 className="mb-5 font-display text-sm font-bold uppercase tracking-[0.2em] text-white">
+            Contact Us
+          </h3>
+          <ul className="space-y-4">
+            <li className="flex items-start justify-center gap-3 md:justify-start">
+              <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-sky-400" />
+              <span className="text-sm text-slate-400">
+                Knowledge Institute of Technology,
+                <br />
+                Kakapalayam (PO), Salem - 637 504.
+              </span>
+            </li>
+            <li className="flex items-center justify-center gap-3 md:justify-start">
+              <Mail className="h-5 w-5 flex-shrink-0 text-sky-400" />
+              <a
+                href={`mailto:${SITE.email}`}
+                className="text-sm text-slate-400 transition-colors hover:text-sky-300"
+              >
+                {SITE.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-slate-500 md:flex-row">
+        <p>© 2026 ARIVOLI. All rights reserved.</p>
+        <p className="flex items-center">
+          Designed with{" "}
+          <Heart className="mx-1 inline h-3.5 w-3.5 text-sky-400" /> by
+          <span className="ml-1 font-display font-bold text-sky-400">KIOT</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
