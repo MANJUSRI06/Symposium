@@ -183,7 +183,7 @@ const Hero = () => {
           JAN 21 &bull; KIOT
         </p>
 
-        {/* Center Massive Block "ARIVOLI" with a compact signature above it */}
+        {/* Center Massive Block "ARIVOLI'27" with a compact signature above it */}
         <div className="relative my-5 flex w-full justify-center select-none sm:my-8">
           <div className="flex w-fit max-w-full flex-col items-end">
             <span
@@ -194,9 +194,9 @@ const Hero = () => {
             </span>
             <h1
               id="hero-title"
-              className="arivoli-cinema-word max-w-full text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
+              className="arivoli-cinema-word max-w-full whitespace-nowrap text-[clamp(2.75rem,15.5vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
             >
-              ARIVOLI
+              ARIVOLI'27
             </h1>
           </div>
         </div>
