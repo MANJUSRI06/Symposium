@@ -264,7 +264,7 @@ const Events = () => {
             type="button"
             onClick={() => changeCategory(previousCategory.id)}
             aria-label={`Previous category: ${previousCategory.label}`}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm"
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm lg:min-w-[9rem] lg:flex-none lg:px-4"
           >
             <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{previousCategory.label}</span>
@@ -273,7 +273,7 @@ const Events = () => {
             type="button"
             onClick={() => changeCategory(nextCategory.id)}
             aria-label={`Next category: ${nextCategory.label}`}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm"
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm lg:min-w-[9rem] lg:flex-none lg:px-4"
           >
             <span>{nextCategory.label}</span>
             <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
