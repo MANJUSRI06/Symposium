@@ -42,14 +42,14 @@ const Hero = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        audio.volume = entry.isIntersecting ? 0.2 : 0.08;
+        audio.volume = entry.isIntersecting ? 0.1 : 0.03;
       },
       { threshold: 0.15 },
     );
 
     const bounds = hero.getBoundingClientRect();
     audio.volume =
-      bounds.bottom > 0 && bounds.top < window.innerHeight ? 0.2 : 0.08;
+      bounds.bottom > 0 && bounds.top < window.innerHeight ? 0.1 : 0.03;
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
@@ -266,12 +266,12 @@ const Hero = () => {
               }
             }}
             aria-pressed={musicState === "playing"}
-            className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-xs font-medium text-white/85 transition-colors hover:border-white/60 hover:text-white"
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-xs font-medium text-white/85 transition-colors hover:border-white/60 hover:text-white sm:px-2.5 sm:py-1 sm:text-[10px]"
           >
             {musicState === "playing" ? (
-              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Volume2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
             ) : (
-              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              <VolumeX className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
             )}
             {musicState === "playing"
               ? "Pause music"
