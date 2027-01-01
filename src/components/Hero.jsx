@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 
 const TARGET_DATE = new Date("2027-01-21T09:00:00+05:30").getTime();
 
@@ -18,6 +18,12 @@ const pad = (value) => String(value).padStart(2, "0");
 const EASE = [0.16, 1, 0.3, 1];
 
 const Hero = () => {
+  const heroRef = useRef(null);
+  const audioRef = useRef(null);
+  const [isHeroVisible, setIsHeroVisible] = useState(false);
+  const [isMusicEnabled, setIsMusicEnabled] = useState(true);
+  const [musicRetry, setMusicRetry] = useState(0);
+  const [musicState, setMusicState] = useState("paused");
   const [timeLeft, setTimeLeft] = useState(() => getRemaining(TARGET_DATE));
 
   useEffect(() => {
@@ -25,12 +31,74 @@ const Hero = () => {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsHeroVisible(entry.isIntersecting);
+      if (!entry.isIntersecting) {
+        audioRef.current?.pause();
+        setMusicState("paused");
+      }
+    }, { threshold: 0.15 });
+
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.12;
+    if (!isHeroVisible || !isMusicEnabled) {
+      audio.pause();
+      return;
+    }
+
+    let cancelled = false;
+    const startPlayback = async () => {
+      try {
+        await audio.play();
+        if (cancelled) {
+          audio.pause();
+          return;
+        }
+        setMusicState("playing");
+      } catch (error) {
+        if (cancelled) return;
+        if (error instanceof DOMException && error.name === "NotAllowedError") {
+          setMusicState("blocked");
+          return;
+        }
+        console.error("Unable to play the hero background music.", error);
+        setMusicState("error");
+      }
+    };
+
+    void startPlayback();
+    return () => {
+      cancelled = true;
+      audio.pause();
+    };
+  }, [isHeroVisible, isMusicEnabled, musicRetry]);
+
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative isolate flex min-h-screen w-full max-w-full flex-col justify-center overflow-hidden bg-[#0c0d10] py-20 sm:py-28"
       aria-labelledby="hero-title"
     >
+      <audio
+        ref={audioRef}
+        src="/arivoli.mpeg"
+        loop
+        preload="none"
+        aria-hidden="true"
+      />
+
       <style>{`
         @keyframes arivoliSpotlight {
           0%, 78%, 100% {
@@ -143,6 +211,34 @@ const Hero = () => {
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </a>
         </motion.div>
+
+        <button
+          type="button"
+          onClick={() => {
+            if (musicState === "playing") {
+              setIsMusicEnabled(false);
+              setMusicState("paused");
+            } else {
+              setIsMusicEnabled(true);
+              setMusicRetry((retry) => retry + 1);
+            }
+          }}
+          aria-pressed={musicState === "playing"}
+          className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-xs font-medium text-white/85 transition-colors hover:border-white/60 hover:text-white"
+        >
+          {musicState === "playing" ? (
+            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          {musicState === "blocked"
+            ? "Enable music"
+            : musicState === "error"
+              ? "Retry music"
+              : musicState === "playing"
+                ? "Pause music"
+                : "Play music"}
+        </button>
       </div>
     </section>
   );
