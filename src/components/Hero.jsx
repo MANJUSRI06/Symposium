@@ -122,7 +122,7 @@ const Hero = () => {
           background-position: 0% 50%;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          animation: arivoliSpotlight 8s ease-in-out infinite;
+          animation: arivoliSpotlight 5s ease-in-out infinite;
         }
 
         .center-script-overlay {
@@ -151,20 +151,22 @@ const Hero = () => {
         </p>
 
         {/* Center Massive Block "ARIVOLI" + Flat Subtle Responsive Script */}
-        <div className="relative my-5 flex w-full items-center justify-center select-none sm:my-8">
-          <h1
-            id="hero-title"
-            className="arivoli-cinema-word max-w-full text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
-          >
-            ARIVOLI
-          </h1>
+        <div className="relative my-5 flex w-full justify-center select-none sm:my-8">
+          <div className="flex w-fit max-w-full flex-col items-end">
+            <h1
+              id="hero-title"
+              className="arivoli-cinema-word max-w-full text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
+            >
+              ARIVOLI
+            </h1>
 
-          <span
-            aria-hidden="true"
-            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] rotate-[-4deg] whitespace-nowrap text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-none text-white/90 sm:text-[clamp(2rem,4.4vw,3.6rem)]"
-          >
-            Where Ideas Ignite
-          </span>
+            <span
+              aria-hidden="true"
+              className="center-script-overlay mt-1 max-w-[90vw] whitespace-nowrap text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-none text-white/90 sm:text-[clamp(2rem,4.4vw,3.6rem)]"
+            >
+              Where Ideas Ignite
+            </span>
+          </div>
         </div>
 
         {/* Thin Crisp White Horizontal Divider Rule */}
@@ -179,9 +181,14 @@ const Hero = () => {
 
         {/* Inline Live Countdown & Hardcoded Stats */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white sm:mt-5 sm:gap-x-6 sm:text-xs">
-          <span className="font-semibold text-[#F4C969] drop-shadow-[0_0_10px_rgba(244,201,105,0.35)]">
-            {pad(timeLeft.days)}D : {pad(timeLeft.hours)}H :{" "}
-            {pad(timeLeft.minutes)}M : {pad(timeLeft.seconds)}S
+          <span className="max-w-full text-center font-semibold leading-relaxed text-[#F4C969] drop-shadow-[0_0_10px_rgba(244,201,105,0.35)]">
+            {timeLeft.days > 0 && (
+              <>
+                {pad(timeLeft.days)} Day :{" "}
+              </>
+            )}
+            {pad(timeLeft.hours)} Hour : {pad(timeLeft.minutes)} Minute :{" "}
+            {pad(timeLeft.seconds)} Second
           </span>
           <span className="text-[#2D6BFF]">|</span>
           <span className="text-white/85">13 EVENTS &amp; WORKSHOPS</span>
