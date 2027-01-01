@@ -160,7 +160,7 @@ const Events = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.28, delay: index * 0.04, ease: EASE }}
-                  className="group relative flex h-[336px] flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-[#2F3340] bg-[#131316] p-6 transition-colors duration-200 hover:border-[#6E7687] sm:p-7"
+                  className="group relative flex min-h-[336px] flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-[#2F3340] bg-[#131316] p-6 transition-colors duration-200 hover:border-[#6E7687] sm:p-7"
                 >
                   <div className="min-h-0">
                     <div className="flex items-start justify-between gap-4">
