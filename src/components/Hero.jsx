@@ -194,7 +194,7 @@ const Hero = () => {
             </span>
             <h1
               id="hero-title"
-              className="arivoli-cinema-word max-w-full whitespace-nowrap text-[clamp(2.75rem,15.5vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
+              className="arivoli-cinema-word max-w-full whitespace-nowrap text-[clamp(2.5rem,14vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
             >
               ARIVOLI'27
             </h1>
