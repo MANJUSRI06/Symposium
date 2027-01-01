@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { SITE } from "../data/site";
-import { EVENTS } from "../data/events";
+
+const TARGET_DATE = new Date("2027-01-21T09:00:00+05:30").getTime();
 
 const getRemaining = (target) => {
   const diff = Math.max(0, target - Date.now());
@@ -18,131 +18,123 @@ const pad = (value) => String(value).padStart(2, "0");
 const EASE = [0.16, 1, 0.3, 1];
 
 const Hero = () => {
-  const target = new Date(SITE.dateISO).getTime();
-  const [timeLeft, setTimeLeft] = useState(() => getRemaining(target));
+  const [timeLeft, setTimeLeft] = useState(() => getRemaining(TARGET_DATE));
 
   useEffect(() => {
-    const id = setInterval(() => setTimeLeft(getRemaining(target)), 1000);
+    const id = setInterval(() => setTimeLeft(getRemaining(TARGET_DATE)), 1000);
     return () => clearInterval(id);
-  }, [target]);
+  }, []);
 
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-screen flex-col justify-center overflow-hidden py-0"
+      className="relative isolate flex min-h-screen w-full max-w-full flex-col justify-center overflow-hidden bg-[#0c0d10] py-20 sm:py-28"
       aria-labelledby="hero-title"
     >
       <style>{`
-        @keyframes hoverBeamRun {
-          0% { background-position: 150% 50%; }
-          100% { background-position: -150% 50%; }
+        @keyframes hoverBeamOnce {
+          0% { background-position: 140% 50%; }
+          100% { background-position: 0% 50%; }
         }
 
-        .arivoli-title-hover {
+        .arivoli-cinema-word {
           font-family: 'Archivo Black', sans-serif;
-          background: linear-gradient(110deg, #2D6BFF 0%, #2D6BFF 40%, #dbeafe 50%, #2D6BFF 60%, #2D6BFF 100%);
+          background: linear-gradient(110deg, #2D6BFF 0%, #5689FF 42%, #ffffff 50%, #5689FF 58%, #2D6BFF 100%);
           background-size: 250% 100%;
           background-position: 0% 50%;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0 10px 28px rgba(45, 107, 255, 0.35));
-          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .arivoli-title-hover:hover {
-          animation: hoverBeamRun 1.4s ease-in-out infinite;
-          transform: scale(1.03);
-          filter: drop-shadow(0 14px 42px rgba(45, 107, 255, 0.75));
+        .arivoli-cinema-word:hover {
+          animation: hoverBeamOnce 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+          transform: scale(1.02);
         }
 
-        .signature-script {
+        .center-script-overlay {
           font-family: 'Great Vibes', 'Brush Script MT', cursive;
-          text-shadow: 0 4px 16px rgba(0, 0, 0, 0.98), 0 0 12px rgba(255, 255, 255, 0.4);
-        }
-
-        @media (min-width: 640px) {
-          .signature-script {
-            transform: rotate(-3deg);
-          }
+          transform: rotate(-4deg);
         }
       `}</style>
 
-      {/* KIOT College Background Image + Dark Cinema Gradient */}
+      {/* Clean Background Image — No Gradients */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       >
         <img
-          src="/kiotcollege.jpg"
-          alt=""
-          className="h-full w-full object-cover object-center opacity-45"
+          src="/stage2.webp"
+          alt="Knowledge Institute of Technology Campus"
+          className="h-full w-full object-cover object-center opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07080d]/85 via-[#07080d]/50 to-[#07080d]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,#07080d_92%)]" />
-        <div className="absolute left-1/2 top-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2D6BFF]/15 blur-[140px]" />
+        <div className="absolute inset-0 bg-[#0c0d10]/60" />
       </div>
 
-      {/* Pure Film Title Layout */}
-      <div className="shell relative flex flex-col items-center px-4 py-28 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#D8D8DF]/85 sm:text-xs">
-          {SITE.dateBadge} &nbsp;&bull;&nbsp; {SITE.college}
+      {/* Exact Reference Film Title Layout */}
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center">
+        {/* Top Hardcoded Line */}
+        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-white/90 sm:text-xs">
+          JAN 21 &bull; KIOT
         </p>
 
-        {/* Center Massive Block Title "ARIVOLI" + Sleek Calligraphy Signature */}
-        <div className="relative mb-6 mt-6 flex w-full flex-col items-center justify-center select-none sm:mb-10 sm:mt-8">
+        {/* Center Massive Block "ARIVOLI" + Flat Subtle Responsive Script */}
+        <div className="relative my-5 flex w-full items-center justify-center select-none sm:my-8">
           <h1
             id="hero-title"
-            className="arivoli-title-hover cursor-pointer text-[clamp(3.8rem,14vw,12rem)] font-black uppercase leading-[0.88] tracking-[-0.02em]"
+            className="arivoli-cinema-word max-w-full cursor-pointer text-[clamp(2.5rem,12vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em]"
           >
             ARIVOLI
           </h1>
 
           <span
             aria-hidden="true"
-            className="signature-script pointer-events-none -mt-1 text-[clamp(1.5rem,5.5vw,3.8rem)] font-normal leading-none tracking-wide text-white sm:-mt-4 sm:absolute sm:bottom-0 sm:left-1/2 sm:-translate-x-1/2 sm:translate-y-[60%]"
+            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] whitespace-nowrap text-[clamp(1.25rem,4.4vw,3.6rem)] font-normal leading-none text-white/75"
           >
             Where Ideas Ignite
           </span>
         </div>
 
-        {/* Thin White Horizontal Divider Line */}
-        <div className="mt-2 h-px w-full max-w-4xl bg-white/55" />
+        {/* Thin Crisp White Horizontal Divider Rule */}
+        <div className="mt-2 h-px w-full max-w-[280px] bg-white/60 sm:mt-4 sm:max-w-3xl" />
 
-        {/* Clean Credits-Style Description Block */}
-        <p className="mt-5 max-w-3xl text-xs leading-relaxed tracking-wide text-[#D8D8DF]/85 sm:text-sm">
-          {SITE.subtitle} &mdash; Hosted by {SITE.departments.join(", ")} at{" "}
-          {SITE.venue}, Kakapalayam, Salem.
+        {/* Hardcoded Credits-Style Description */}
+        <p className="mt-4 max-w-md text-[11px] leading-relaxed tracking-wide text-white/95 sm:mt-5 sm:max-w-2xl sm:text-xs">
+          National Level Technical Symposium &mdash; Hosted by CSE, IT, CSBS
+          &amp; AI&amp;DS at Knowledge Institute of Technology (KIOT),
+          Kakapalayam, Salem.
         </p>
 
-        {/* Inline Live Countdown & Stats Strip */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/90 sm:text-xs">
+        {/* Inline Live Countdown & Hardcoded Stats */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white sm:mt-5 sm:gap-x-6 sm:text-xs">
           <span>
             {pad(timeLeft.days)}D : {pad(timeLeft.hours)}H :{" "}
             {pad(timeLeft.minutes)}M : {pad(timeLeft.seconds)}S
           </span>
-          <span className="hidden text-[#2D6BFF] sm:inline">|</span>
-          <span className="text-[#A6A5AA]">
-            {pad(EVENTS.length)} EVENTS &amp; WORKSHOPS
-          </span>
+          <span className="text-[#2D6BFF]">|</span>
+          <span className="text-white/85">13 EVENTS &amp; WORKSHOPS</span>
         </div>
 
-        {/* Clean Action Buttons */}
+        {/* Hardcoded Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          className="mt-7 flex w-full max-w-[280px] flex-col items-center justify-center gap-2.5 sm:mt-9 sm:max-w-none sm:flex-row sm:gap-3"
         >
           <a
-            href={SITE.registerUrl}
+            href="https://forms.gle/93B2gCwQx7P7Qi9Z7"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary !px-9 !py-4 !text-sm shadow-[0_0_28px_rgba(45,107,255,0.45)]"
+            className="btn-primary w-full justify-center !py-3.5 !text-xs sm:w-auto sm:!px-9 sm:!py-4 sm:!text-sm"
           >
             REGISTER NOW
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a href="#events" className="btn-ghost-dark !px-9 !py-4 !text-sm">
+          <a
+            href="#events"
+            className="btn-ghost-dark w-full justify-center !py-3.5 !text-xs sm:w-auto sm:!px-9 sm:!py-4 sm:!text-sm"
+          >
             EXPLORE EVENTS
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </a>
