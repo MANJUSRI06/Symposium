@@ -41,7 +41,7 @@ const Events = () => {
   return (
     <section
       id="events"
-      className="relative scroll-mt-20 overflow-hidden bg-[#080505] py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28"
       aria-labelledby="events-title"
     >
       <div className="shell">

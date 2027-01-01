@@ -8,6 +8,9 @@ import { motion } from "framer-motion";
  *   2. a vertical light sweep that travels the full page height,
  *   3. a faint dotted grid that gives the dark sections texture.
  *
+ * The circuit-board traces live in `CircuitFX` and render inside the hero
+ * only, so no other section carries them.
+ *
  * All motion is disabled under `prefers-reduced-motion`.
  */
 const BackdropFX = () => (

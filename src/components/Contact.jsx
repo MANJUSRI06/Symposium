@@ -19,7 +19,7 @@ const EASE = [0.22, 1, 0.36, 1];
 const Contact = () => (
   <section
     id="contact"
-    className="relative scroll-mt-20 overflow-hidden bg-[#080505] py-20 sm:py-28"
+    className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28"
     aria-labelledby="contact-title"
   >
     <div className="shell">

@@ -21,7 +21,9 @@ const LoadingPlaceholder = () => (
 
 function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#080505] font-sans text-[#A6A5AA] antialiased">
+    <div className="relative min-h-screen overflow-x-hidden font-sans text-[#A6A5AA] antialiased">
+      {/* Solid dark canvas behind everything */}
+      <div className="fixed inset-0 -z-10 bg-[#080505]" aria-hidden="true" />
       <BackdropFX />
       <div className="relative z-10">
         <Navbar />

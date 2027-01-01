@@ -2,7 +2,7 @@ import { ArrowUpRight, Linkedin, Mail, MapPin } from "lucide-react";
 import { NAV_LINKS, SITE } from "../data/site";
 
 const Footer = () => (
-  <footer className="relative overflow-hidden border-t border-[#2F3340] bg-[#080505] pt-20">
+  <footer className="relative overflow-hidden border-t border-[#2F3340] pt-20">
     <div className="shell relative">
       {/* Closing wordmark */}
       <div className="flex flex-col gap-10 border-b border-[#2F3340] pb-12 md:flex-row md:items-end md:justify-between">

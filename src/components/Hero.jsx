@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { SITE } from "../data/site";
 import { EVENTS } from "../data/events";
+import CircuitFX from "./CircuitFX";
 
 const getRemaining = (target) => {
   const diff = Math.max(0, target - Date.now());
@@ -44,9 +45,14 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden bg-[#080505]"
+      className="relative isolate overflow-hidden py-0"
+      // transparent so the fixed ambient backdrop shows through
+      style={{ background: "transparent" }}
       aria-labelledby="hero-title"
     >
+      {/* Circuit traces — hero only */}
+      <CircuitFX />
+
       {/* Editorial grid + animated blue accent blooms */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="bg-grid-dark absolute inset-0" />
