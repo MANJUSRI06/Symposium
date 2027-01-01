@@ -103,16 +103,24 @@ const Hero = () => {
       setIsMusicEnabled(false);
       setMusicState("paused");
     };
+    const pausePlayback = () => {
+      audio.pause();
+      setMusicState("paused");
+    };
 
     document.addEventListener("pointerdown", retryAfterInteraction);
     document.addEventListener("keydown", retryAfterInteraction);
     window.addEventListener("arivoli:stop-music", stopPlayback);
+    window.addEventListener("arivoli:pause-music", pausePlayback);
+    window.addEventListener("arivoli:resume-music", startPlayback);
     void startPlayback();
     return () => {
       cancelled = true;
       document.removeEventListener("pointerdown", retryAfterInteraction);
       document.removeEventListener("keydown", retryAfterInteraction);
       window.removeEventListener("arivoli:stop-music", stopPlayback);
+      window.removeEventListener("arivoli:pause-music", pausePlayback);
+      window.removeEventListener("arivoli:resume-music", startPlayback);
       audio.pause();
     };
   }, [isMusicEnabled, musicRetry]);
