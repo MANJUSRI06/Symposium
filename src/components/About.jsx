@@ -127,25 +127,36 @@ const About = () => (
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-4 items-start gap-x-2 gap-y-4 px-4 sm:grid-cols-5 sm:gap-x-3 sm:px-8 lg:grid-cols-9">
-          {ACCREDITATIONS.map((item) => (
-            <div
-              key={item.label}
-              className="flex min-w-0 flex-col items-center gap-2"
-            >
-              <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#E5E5E8] bg-white p-1.5 sm:h-16 sm:w-16 sm:p-2">
-                <img
-                  loading="lazy"
-                  src={item.image}
-                  alt={item.label}
-                  className="h-full w-full object-contain"
-                />
+        <div className="relative mt-5 overflow-hidden">
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F8F8F9] to-transparent sm:w-16"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F8F8F9] to-transparent sm:w-16"
+            aria-hidden="true"
+          />
+          <div className="group flex w-max animate-marquee items-start gap-5 pr-5 hover:[animation-play-state:paused] sm:gap-10 sm:pr-10">
+            {[...ACCREDITATIONS, ...ACCREDITATIONS].map((item, index) => (
+              <div
+                key={`${item.label}-${index}`}
+                aria-hidden={index >= ACCREDITATIONS.length}
+                className="flex w-20 flex-shrink-0 flex-col items-center gap-2 sm:w-24"
+              >
+                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#E5E5E8] bg-white p-1.5 sm:h-16 sm:w-16 sm:p-2">
+                  <img
+                    loading="lazy"
+                    src={item.image}
+                    alt={item.label}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <span className="max-w-full text-center text-[9px] font-medium leading-tight text-[#4F4C53] sm:text-[10px]">
+                  {item.label}
+                </span>
               </div>
-              <span className="max-w-full break-words text-center text-[9px] font-medium leading-tight text-[#4F4C53] sm:text-[10px]">
-                {item.label}
-              </span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </motion.div>
     </div>

@@ -1,33 +1,68 @@
-# ARIVOLI'27 – National Level Technical Symposium
+# ARIVOLI'27 — National Level Technical Symposium
 
-Official website for **ARIVOLI'27**, hosted by **Knowledge Institute of Technology (KIOT), Salem** on **January 21, 2027**.
+The official event website for **ARIVOLI'27**, a national-level technical symposium hosted by the **Knowledge Institute of Technology (KIOT), Salem, Tamil Nadu**.
 
-## Tech Stack
-- **React + Vite**
-- **Tailwind CSS**
-- **Framer Motion**
-- **Lucide React**
+Explore student competitions, hands-on technology workshops, and non-technical events, and find symposium registration and venue information.
 
-## Run Locally
+## Event details
+
+| | |
+|---|---|
+| **Date** | January 21, 2027 |
+| **Time** | From 9:00 AM IST |
+| **Venue** | Knowledge Institute of Technology, Kakapalayam, Salem, Tamil Nadu 637504 |
+| **Hosted by** | Departments of CSE, IT, CSBS, and AI&DS |
+
+**[Register for ARIVOLI'27](https://forms.gle/93B2gCwQx7P7Qi9Z7)**
+
+## About the symposium
+
+ARIVOLI'27 brings students together at KIOT for a day of technical challenges, practical workshops, and non-technical activities. The event program includes opportunities to explore areas such as artificial intelligence, software development, networking, and problem-solving.
+
+Visit the website to browse the event categories, review individual event details, view the schedule, and find contact information.
+
+## Technology
+
+- React 18
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+## Run locally
+
+Requirements: Node.js and npm.
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Production Build
+Vite prints the local development URL in the terminal.
+
+## Build and preview
+
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deployment (Vercel)
-Framework preset: **Vite** (`vercel.json` handles SPA rewrites). Build output is `dist/`.
+The production build is generated in `dist/`.
 
-## Project Structure
-- `src/components/` – Navbar, Hero, Events (with detail modal), Schedule, About, Contact, Footer
-- `src/data/` – `site.js` (links, date, CTA) and `events.js` (13 events & categories)
-- `src/index.css` – Tailwind layers + glassmorphism design system
-- `public/` – Logos, college accreditations and hero art
+## Deployment
 
-## Key Links
-- **Registration:** https://forms.gle/93B2gCwQx7P7Qi9Z7
+The project is configured for Vercel with Vite as the build tool. The `vercel.json` file sets `dist/` as the output directory and routes application paths to the SPA entry point.
+
+## Project structure
+
+```text
+public/              Event, campus, and partner images
+src/components/      Page sections and interface components
+src/data/site.js     Symposium details and navigation links
+src/data/events.js   Event descriptions and categories
+src/index.css        Tailwind layers and shared styles
+```
+
+## Search and sharing metadata
+
+The page title, search description, theme color, and Open Graph preview metadata are maintained in `index.html`. Keep this information accurate when event details change. For production indexing, use the public deployment URL when configuring Google Search Console.
