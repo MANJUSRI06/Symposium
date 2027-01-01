@@ -12,7 +12,7 @@ export const SITE = {
   venueCity: "KIOT Campus, Salem",
   registerUrl: "https://forms.gle/93B2gCwQx7P7Qi9Z7",
   email: "arivoli2k27@kiot.ac.in",
-  departments: ["CSE", "IT", "CSBS", "AND", "AI&DS"],
+  departments: ["CSE", "IT", "CSBS", "AI&DS"],
 };
 
 export const NAV_LINKS = [

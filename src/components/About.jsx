@@ -16,7 +16,7 @@ const ACCREDITATIONS = [
 const FACTS = [
   { value: "01", label: "Day" },
   { value: "13", label: "Events & Workshops" },
-  { value: "05", label: "Departments" },
+  { value: String(SITE.departments.length).padStart(2, "0"), label: "Departments" },
   { value: "1", label: "Campus" },
 ];
 
