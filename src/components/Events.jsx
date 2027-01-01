@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowUpRight, Clock, Info, Users, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Info,
+  Users,
+  X,
+} from "lucide-react";
 import { CATEGORIES, EVENTS } from "../data/events";
 import { SITE } from "../data/site";
 
@@ -18,6 +26,7 @@ const CATEGORY_LONG = {
 };
 
 const EASE = [0.22, 1, 0.36, 1];
+const EVENT_CATEGORIES = CATEGORIES.filter((category) => category.id !== "all");
 
 const Events = () => {
   const [activeCategory, setActiveCategory] = useState("technical");
@@ -37,6 +46,16 @@ const Events = () => {
   }, []);
 
   const showWorkshopNotice = activeCategory === "workshops";
+  const activeCategoryIndex = EVENT_CATEGORIES.findIndex(
+    (category) => category.id === activeCategory,
+  );
+  const previousCategory =
+    EVENT_CATEGORIES[
+      (activeCategoryIndex - 1 + EVENT_CATEGORIES.length) %
+        EVENT_CATEGORIES.length
+    ];
+  const nextCategory =
+    EVENT_CATEGORIES[(activeCategoryIndex + 1) % EVENT_CATEGORIES.length];
 
   return (
     <section
@@ -78,7 +97,7 @@ const Events = () => {
             aria-label="Event categories"
             className="mt-8 flex flex-wrap items-center justify-center gap-2"
           >
-            {CATEGORIES.filter((c) => c.id !== "all").map((cat) => {
+            {EVENT_CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
                 <button
@@ -88,8 +107,10 @@ const Events = () => {
                   aria-selected={isActive}
                   aria-controls="event-grid"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`relative isolate shrink-0 rounded-full px-2 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none sm:px-4 sm:py-2.5 sm:text-sm ${
-                    isActive ? "text-white" : "text-[#A6A5AA] hover:text-white"
+                  className={`relative isolate shrink-0 rounded-full border px-2 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none sm:px-4 sm:py-2.5 sm:text-sm ${
+                    isActive
+                      ? "border-[#2D6BFF] text-white"
+                      : "border-[#2F3340] text-[#A6A5AA] hover:border-[#6E7687] hover:text-white"
                   }`}
                 >
                   {isActive && (
@@ -229,6 +250,30 @@ const Events = () => {
             })}
           </AnimatePresence>
         </motion.div>
+
+        <nav
+          aria-label="Browse event categories"
+          className="mt-8 flex items-center justify-between gap-3"
+        >
+          <button
+            type="button"
+            onClick={() => setActiveCategory(previousCategory.id)}
+            aria-label={`Previous category: ${previousCategory.label}`}
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm"
+          >
+            <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{previousCategory.label}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveCategory(nextCategory.id)}
+            aria-label={`Next category: ${nextCategory.label}`}
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm"
+          >
+            <span>{nextCategory.label}</span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </button>
+        </nav>
       </div>
 
       <AnimatePresence>

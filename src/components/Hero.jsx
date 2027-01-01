@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Volume2, VolumeX } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 
 const TARGET_DATE = new Date("2027-01-21T09:00:00+05:30").getTime();
 
@@ -35,13 +40,16 @@ const Hero = () => {
     const hero = heroRef.current;
     if (!hero) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsHeroVisible(entry.isIntersecting);
-      if (!entry.isIntersecting) {
-        audioRef.current?.pause();
-        setMusicState("paused");
-      }
-    }, { threshold: 0.15 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsHeroVisible(entry.isIntersecting);
+        if (!entry.isIntersecting) {
+          audioRef.current?.pause();
+          setMusicState("paused");
+        }
+      },
+      { threshold: 0.15 },
+    );
 
     observer.observe(hero);
     return () => observer.disconnect();
@@ -58,6 +66,7 @@ const Hero = () => {
     }
 
     let cancelled = false;
+    let playbackBlocked = false;
     const startPlayback = async () => {
       try {
         await audio.play();
@@ -65,10 +74,12 @@ const Hero = () => {
           audio.pause();
           return;
         }
+        playbackBlocked = false;
         setMusicState("playing");
       } catch (error) {
         if (cancelled) return;
         if (error instanceof DOMException && error.name === "NotAllowedError") {
+          playbackBlocked = true;
           setMusicState("blocked");
           return;
         }
@@ -77,9 +88,19 @@ const Hero = () => {
       }
     };
 
+    const retryAfterInteraction = () => {
+      if (!playbackBlocked) return;
+      playbackBlocked = false;
+      void startPlayback();
+    };
+
+    document.addEventListener("pointerdown", retryAfterInteraction);
+    document.addEventListener("keydown", retryAfterInteraction);
     void startPlayback();
     return () => {
       cancelled = true;
+      document.removeEventListener("pointerdown", retryAfterInteraction);
+      document.removeEventListener("keydown", retryAfterInteraction);
       audio.pause();
     };
   }, [isHeroVisible, isMusicEnabled, musicRetry]);
@@ -101,15 +122,15 @@ const Hero = () => {
 
       <style>{`
         @keyframes arivoliSpotlight {
-          0%, 78%, 100% {
+          0%, 68%, 100% {
             background-position: 0% 50%;
             transform: scale(1);
           }
-          84% {
+          78% {
             background-position: 100% 50%;
             transform: scale(1.02);
           }
-          92% {
+          88% {
             background-position: 0% 50%;
             transform: scale(1);
           }
@@ -122,7 +143,7 @@ const Hero = () => {
           background-position: 0% 50%;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          animation: arivoliSpotlight 5s ease-in-out infinite;
+          animation: arivoliSpotlight 4s ease-in-out infinite;
         }
 
         .center-script-overlay {
@@ -162,7 +183,7 @@ const Hero = () => {
 
             <span
               aria-hidden="true"
-              className="center-script-overlay mt-1 max-w-[90vw] whitespace-nowrap text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-none text-white/90 sm:text-[clamp(2rem,4.4vw,3.6rem)]"
+              className="center-script-overlay relative z-10 -mt-3 max-w-[90vw] rotate-[-5deg] whitespace-nowrap text-[clamp(1.125rem,5vw,1.5rem)] font-normal leading-none text-white/90 sm:text-[clamp(1.5rem,3.2vw,2.75rem)]"
             >
               Where Ideas Ignite
             </span>
@@ -219,33 +240,35 @@ const Hero = () => {
           </a>
         </motion.div>
 
-        <button
-          type="button"
-          onClick={() => {
-            if (musicState === "playing") {
-              setIsMusicEnabled(false);
-              setMusicState("paused");
-            } else {
-              setIsMusicEnabled(true);
-              setMusicRetry((retry) => retry + 1);
-            }
-          }}
-          aria-pressed={musicState === "playing"}
-          className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-xs font-medium text-white/85 transition-colors hover:border-white/60 hover:text-white"
-        >
-          {musicState === "playing" ? (
-            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          {musicState === "blocked"
-            ? "Enable music"
-            : musicState === "error"
-              ? "Retry music"
-              : musicState === "playing"
-                ? "Pause music"
-                : "Play music"}
-        </button>
+        {(musicState === "playing" ||
+          !isMusicEnabled ||
+          musicState === "error") && (
+          <button
+            type="button"
+            onClick={() => {
+              if (musicState === "playing") {
+                setIsMusicEnabled(false);
+                setMusicState("paused");
+              } else {
+                setIsMusicEnabled(true);
+                setMusicRetry((retry) => retry + 1);
+              }
+            }}
+            aria-pressed={musicState === "playing"}
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-xs font-medium text-white/85 transition-colors hover:border-white/60 hover:text-white"
+          >
+            {musicState === "playing" ? (
+              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            {musicState === "playing"
+              ? "Pause music"
+              : isMusicEnabled
+                ? "Retry music"
+                : "Resume music"}
+          </button>
+        )}
       </div>
     </section>
   );
