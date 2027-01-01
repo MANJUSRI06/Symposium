@@ -82,14 +82,14 @@ const Hero = () => {
         <div className="relative my-5 flex w-full items-center justify-center select-none sm:my-8">
           <h1
             id="hero-title"
-            className="arivoli-cinema-word max-w-full cursor-pointer text-[clamp(2.5rem,12vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em]"
+            className="arivoli-cinema-word max-w-full cursor-pointer text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
           >
             ARIVOLI
           </h1>
 
           <span
             aria-hidden="true"
-            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] whitespace-nowrap text-[clamp(1.25rem,4.4vw,3.6rem)] font-normal leading-none text-white/75"
+            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] whitespace-nowrap text-[clamp(0.9rem,3vw,2.4rem)] font-normal leading-none text-white/75 sm:text-[clamp(1.25rem,4.4vw,3.6rem)]"
           >
             Where Ideas Ignite
           </span>
