@@ -1,6 +1,6 @@
-# ARIVOLI'26 – National Level Technical Symposium
+# ARIVOLI'27 – National Level Technical Symposium
 
-Official website for **ARIVOLI'26**, hosted by **Knowledge Institute of Technology (KIOT), Salem** on **January 21, 2027**.
+Official website for **ARIVOLI'27**, hosted by **Knowledge Institute of Technology (KIOT), Salem** on **January 21, 2027**.
 
 ## Tech Stack
 - **React + Vite**
@@ -27,8 +27,7 @@ Framework preset: **Vite** (`vercel.json` handles SPA rewrites). Build output is
 - `src/components/` – Navbar, Hero, Events (with detail modal), Schedule, About, Contact, Footer
 - `src/data/` – `site.js` (links, date, CTA) and `events.js` (13 events & categories)
 - `src/index.css` – Tailwind layers + glassmorphism design system
-- `public/` – Logos, college accreditations, hero art and brochure
+- `public/` – Logos, college accreditations and hero art
 
 ## Key Links
 - **Registration:** https://forms.gle/93B2gCwQx7P7Qi9Z7
-- **Brochure:** replace `brochureUrl` in `src/data/site.js`

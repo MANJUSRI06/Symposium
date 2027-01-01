@@ -1,12 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  CalendarDays,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { SITE } from "../data/site";
+import { EVENTS } from "../data/events";
 
 const getRemaining = (target) => {
   const diff = Math.max(0, target - Date.now());
@@ -18,18 +14,23 @@ const getRemaining = (target) => {
   };
 };
 
+const pad = (value) => String(value).padStart(2, "0");
+const EASE = [0.22, 1, 0.36, 1];
+
 const CountdownUnit = ({ value, label }) => (
-  <div className="flex flex-col items-center">
-    <div className="glass-card flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
-      <span className="font-display text-2xl font-bold text-white sm:text-3xl">
-        {String(value).padStart(2, "0")}
-      </span>
-    </div>
-    <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 sm:text-xs">
-      {label}
+  <div className="flex flex-col gap-2">
+    <span className="font-mono text-3xl font-medium tabular-nums leading-none tracking-tight text-white sm:text-4xl">
+      {pad(value)}
     </span>
+    <span className="eyebrow eyebrow-dark !tracking-[0.2em]">{label}</span>
   </div>
 );
+
+const STATS = [
+  { value: pad(EVENTS.length), label: "Events & Workshops" },
+  { value: "03", label: "Categories" },
+  { value: "05", label: "Departments" },
+];
 
 const Hero = () => {
   const target = new Date(SITE.dateISO).getTime();
@@ -43,147 +44,176 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28 sm:pt-32"
+      className="relative isolate overflow-hidden bg-[#080505]"
+      aria-labelledby="hero-title"
     >
-      {/* Decorative orbs */}
+      {/* Editorial grid + animated blue accent blooms */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full bg-sky-500/20 blur-[110px] sm:h-96 sm:w-96" />
-        <div className="absolute -bottom-24 left-[-10%] h-[420px] w-[420px] rounded-full bg-indigo-600/10 blur-[130px]" />
-        <div className="absolute right-[-6%] top-1/4 hidden h-[360px] w-[360px] rounded-full bg-sky-500/10 blur-[120px] lg:block" />
+        <div className="bg-grid-dark absolute inset-0" />
+        <motion.div
+          className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#2D6BFF] opacity-[0.14] blur-[130px]"
+          animate={{ scale: [1, 1.18, 1], opacity: [0.12, 0.2, 0.12] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -left-32 bottom-10 h-[320px] w-[320px] rounded-full bg-[#7096FF] opacity-[0.08] blur-[120px]"
+          animate={{ scale: [1, 1.14, 1], x: [0, 30, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-[#2F3340]" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 flex flex-wrap items-center justify-center gap-2.5"
-          >
-            <span className="chip">
-              <Sparkles className="h-3.5 w-3.5" />
-              National Level Technical Symposium
-            </span>
-          </motion.div>
-
-          <motion.img
-            src="/arivoli-logo.png"
-            alt="ARIVOLI'26"
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="h-auto w-full max-w-[340px] object-contain drop-shadow-[0_0_40px_rgba(56,189,248,0.35)] sm:max-w-[560px] lg:max-w-[680px]"
-          />
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-5 flex items-center gap-3"
-          >
-            <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky-400/60" />
-            <span className="font-display text-sm font-bold tracking-[0.35em] text-sky-300 sm:text-base">
-              2K&apos;27
-            </span>
-            <span className="h-px w-10 bg-gradient-to-l from-transparent to-sky-400/60" />
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="sr-only"
-          >
-            ARIVOLI'27 – National Level Technical Symposium
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
-          >
-            Where <span className="font-semibold text-sky-300">Innovation</span>{" "}
-            meets{" "}
-            <span className="font-semibold text-indigo-300">Intelligence</span>{" "}
-            — a celebration of technology, creativity and problem-solving hosted
-            by KIOT, Salem.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
-          >
-            <span className="w-full text-center text-[10px] font-display uppercase tracking-[0.25em] text-slate-500 sm:w-auto">
-              Hosted by
-            </span>
-            {SITE.departments.map((dept) => (
-              <span
-                key={dept}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-display text-xs font-bold tracking-widest text-slate-200 sm:text-sm"
-              >
-                {dept}
-              </span>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center"
-          >
-            <div className="glass-card flex items-center gap-3 px-5 py-3">
-              <CalendarDays className="h-5 w-5 flex-shrink-0 text-sky-400" />
-              <span className="font-display text-sm font-bold tracking-wide text-white">
-                {SITE.dateLabel}
-              </span>
-            </div>
-            <div className="glass-card flex items-center gap-3 px-5 py-3">
-              <MapPin className="h-5 w-5 flex-shrink-0 text-indigo-400" />
-              <span className="font-display text-sm font-bold tracking-wide text-white">
-                {SITE.venue}
-              </span>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-8 flex items-center justify-center gap-3 sm:gap-5"
-          >
-            <CountdownUnit value={timeLeft.days} label="Days" />
-            <CountdownUnit value={timeLeft.hours} label="Hours" />
-            <CountdownUnit value={timeLeft.minutes} label="Mins" />
-            <CountdownUnit value={timeLeft.seconds} label="Secs" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
-          >
-            <motion.a
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              href={SITE.registerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
+      <div className="shell relative pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
+        <div className="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+          {/* —— Left: display typography —— */}
+          <div className="min-w-0">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="flex flex-wrap items-center gap-2"
             >
-              REGISTER NOW
-              <ArrowUpRight className="h-4 w-4" />
-            </motion.a>
-          </motion.div>
+              <span className="pill pill-dark">
+                <CalendarDays className="h-3 w-3" aria-hidden="true" />
+                {SITE.dateBadge}
+              </span>
+              <span className="pill pill-dark">
+                <MapPin className="h-3 w-3" aria-hidden="true" />
+                {SITE.college}
+              </span>
+            </motion.div>
 
-          <p className="mt-8 text-xs text-slate-500">
-            {SITE.college} · {SITE.venue}
-          </p>
+            <motion.h1
+              id="hero-title"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
+              className="mt-8 font-display text-[clamp(3.25rem,8.5vw,7.5rem)] font-bold leading-[0.85] tracking-[-0.04em] text-white"
+            >
+              ARIVOLI
+              <span className="text-[#2D6BFF]">&rsquo;27</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.18, ease: EASE }}
+              className="mt-6 max-w-xl text-lg leading-snug text-[#F5F4F4] sm:text-xl"
+            >
+              {SITE.subtitle} — a day of code, ideas and contests built for the
+              next generation of engineers.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.26, ease: EASE }}
+              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            >
+              <a
+                href={SITE.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary !px-8 !py-4 !text-sm"
+              >
+                REGISTER NOW
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#events" className="btn-ghost-dark !px-8 !py-4 !text-sm">
+                EXPLORE EVENTS
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </motion.div>
+
+            {/* Hosting departments — monospace instrument row */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.34, ease: EASE }}
+              className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#2F3340] pt-6"
+            >
+              <span className="eyebrow eyebrow-dark">Hosted by</span>
+              {SITE.departments.map((dept) => (
+                <span
+                  key={dept}
+                  className="rounded-md border border-[#2F3340] px-2 py-1 font-mono text-[11px] font-medium tracking-[0.08em] text-[#F5F4F4]"
+                >
+                  {dept}
+                </span>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* —— Right: venue pane + official marks —— */}
+          <motion.aside
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+            className="flex min-w-0 flex-col gap-4 self-end"
+          >
+            {/* Date + live countdown instrument card */}
+            <div className="rounded-2xl border border-[#2F3340] bg-[#131316] p-5 sm:p-6">
+              <div className="flex items-center justify-between">
+                <span className="eyebrow eyebrow-dark">Event date</span>
+                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6A5AA]">
+                  <span
+                    className="relative flex h-1.5 w-1.5"
+                    aria-hidden="true"
+                  >
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2D6BFF] opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#2D6BFF]" />
+                  </span>
+                  IST
+                </span>
+              </div>
+
+              <p className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-white">
+                {SITE.dateLabel}
+              </p>
+
+              <div className="mt-6 grid grid-cols-4 gap-4 border-t border-[#2F3340] pt-6">
+                <CountdownUnit value={timeLeft.days} label="Days" />
+                <CountdownUnit value={timeLeft.hours} label="Hrs" />
+                <CountdownUnit value={timeLeft.minutes} label="Min" />
+                <CountdownUnit value={timeLeft.seconds} label="Sec" />
+              </div>
+            </div>
+
+            {/* Venue line */}
+            <div className="flex items-start gap-3 rounded-2xl border border-[#2F3340] bg-[#131316] p-5">
+              <MapPin
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#2D6BFF]"
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className="eyebrow eyebrow-dark">Venue</p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  {SITE.venue}
+                </p>
+                <p className="mt-0.5 text-sm text-[#A6A5AA]">
+                  Kakapalayam, Salem
+                </p>
+              </div>
+            </div>
+          </motion.aside>
         </div>
+
+        {/* Stats rail */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.42, ease: EASE }}
+          className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#2F3340] bg-[#2F3340] sm:grid-cols-3"
+        >
+          {STATS.map((stat) => (
+            <div key={stat.label} className="bg-[#131316] px-5 py-6 sm:px-7">
+              <p className="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+                {stat.value}
+              </p>
+              <p className="eyebrow eyebrow-dark mt-2">{stat.label}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

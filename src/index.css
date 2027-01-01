@@ -2,12 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   ARIVOLI'27 — High-Contrast Split Theme design tokens
+   Dark canvas #080505 · Light canvas #FFFFFF · Accent #2D6BFF
+   ========================================================================== */
+
 @layer base {
+  :root {
+    /* Canvas */
+    --canvas-dark: #080505;
+    --canvas-light: #ffffff;
+
+    /* Brand accent — electric azure blue */
+    --brand: #2d6bff;
+    --brand-hover: #1f57e0;
+    --brand-press: #1848c4;
+
+    /* Dark surfaces & borders */
+    --surface-dark: #131316;
+    --border-cool: #2f3340;
+
+    /* Muted blue-grey accents */
+    --muted-slate: #6e7687;
+    --muted-ink: #4f4c53;
+
+    /* Light surfaces & borders */
+    --surface-light: #f8f8f9;
+    --border-light: #e5e5e8;
+
+    /* Body text */
+    --text-on-dark: #a6a5aa;
+    --text-on-light: #4f4c53;
+
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-tap-highlight-color: transparent;
     font-family:
+      "Inter",
       "Plus Jakarta Sans",
       system-ui,
       -apple-system,
@@ -15,25 +50,10 @@
   }
 
   body {
-    background-color: #020617;
-    background-image:
-      radial-gradient(
-        ellipse 80% 50% at 50% -15%,
-        rgba(56, 189, 248, 0.18),
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 60% 40% at 85% 30%,
-        rgba(37, 99, 235, 0.12),
-        transparent 65%
-      ),
-      radial-gradient(
-        ellipse 50% 40% at 15% 75%,
-        rgba(6, 182, 212, 0.1),
-        transparent 65%
-      );
-    color: #cbd5e1;
+    background-color: var(--canvas-dark);
+    color: var(--text-on-dark);
     font-family:
+      "Inter",
       "Plus Jakarta Sans",
       system-ui,
       -apple-system,
@@ -44,166 +64,166 @@
   }
 
   ::selection {
-    background-color: #22d3ee;
-    color: #020617;
+    background-color: var(--brand);
+    color: #ffffff;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-    letter-spacing: -0.025em;
-    color: #f8fafc;
+    font-family: "Sora", "Inter", sans-serif;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    text-wrap: balance;
   }
 
   h5,
   h6 {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    color: #f1f5f9;
+    font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+    color: #ffffff;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid var(--brand);
     outline-offset: 3px;
-    border-radius: 8px;
+    border-radius: 4px;
   }
 }
 
 @layer components {
-  /* Premium Liquid Blue Glass Surface */
-  .glass-card {
-    position: relative;
-    border-radius: 1.25rem;
-    background: linear-gradient(
-      145deg,
-      rgba(15, 23, 42, 0.65) 0%,
-      rgba(8, 15, 36, 0.45) 100%
-    );
-    border: 1px solid rgba(56, 189, 248, 0.18);
-    box-shadow:
-      0 10px 40px -10px rgba(2, 6, 23, 0.8),
-      inset 0 1px 0 0 rgba(186, 230, 253, 0.14);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  /* —— Monospace kicker / eyebrow —— */
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    @apply text-[11px] font-medium uppercase leading-none tracking-[0.22em];
   }
 
-  .glass-card-hover {
-    transition:
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.35s ease,
-      box-shadow 0.35s ease,
-      background 0.35s ease;
+  .eyebrow-dark {
+    color: var(--muted-slate);
   }
 
-  .glass-card-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgba(34, 211, 238, 0.5);
-    background: linear-gradient(
-      145deg,
-      rgba(14, 116, 144, 0.22) 0%,
-      rgba(15, 23, 42, 0.72) 100%
-    );
-    box-shadow:
-      0 20px 50px -12px rgba(6, 182, 212, 0.25),
-      inset 0 1px 0 0 rgba(186, 230, 253, 0.28);
+  .eyebrow-light {
+    color: var(--muted-ink);
   }
 
-  /* Primary Electric Cyan-Cobalt CTA */
+  /* —— Metadata pill —— */
+  .pill {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em];
+  }
+
+  .pill-dark {
+    @apply border-[#2F3340] bg-[#131316] text-[#A6A5AA];
+  }
+
+  .pill-light {
+    @apply border-[#E5E5E8] bg-[#F8F8F9] text-[#4F4C53];
+  }
+
+  /* —— Primary CTA — azure blue on both canvases —— */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold tracking-wide text-white;
-    background: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #1d4ed8 100%);
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    box-shadow:
-      0 8px 25px -5px rgba(37, 99, 235, 0.55),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide text-white;
+    font-family: "Sora", sans-serif;
+    background-color: var(--brand);
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
   }
 
   .btn-primary:hover {
-    background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 55%, #2563eb 100%);
-    box-shadow:
-      0 12px 32px -4px rgba(14, 165, 233, 0.65),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
-    transform: translateY(-2px);
+    background-color: var(--brand-hover);
   }
 
-  /* Secondary Frosted Glass CTA */
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide text-slate-100;
-    background: rgba(15, 23, 42, 0.5);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    transition: all 0.3s ease;
+  .btn-primary:active {
+    background-color: var(--brand-press);
   }
 
-  .btn-ghost:hover {
-    border-color: rgba(34, 211, 238, 0.6);
-    background: rgba(14, 165, 233, 0.14);
-    color: #ffffff;
-    transform: translateY(-2px);
+  /* —— Secondary ghost CTAs —— */
+  .btn-ghost-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#2F3340] bg-[#131316] px-7 py-3.5 text-sm font-semibold tracking-wide text-white;
+    font-family: "Sora", sans-serif;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
 
-  /* Tech Pill Badge (Monospace) */
-  .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-cyan-300;
-    font-family: "JetBrains Mono", monospace;
-    background: rgba(6, 182, 212, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.3);
-    box-shadow: inset 0 1px 0 0 rgba(165, 243, 252, 0.15);
+  .btn-ghost-dark:hover {
+    border-color: #6e7687;
+    background-color: #1a1c22;
   }
 
-  /* Gradient Heading Text */
-  .text-gradient {
-    background: linear-gradient(120deg, #e0f2fe 0%, #38bdf8 45%, #3b82f6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E5E8] bg-white px-7 py-3.5 text-sm font-semibold tracking-wide text-[#080505];
+    font-family: "Sora", sans-serif;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
 
-  .section-kicker {
-    font-family: "JetBrains Mono", monospace;
-    @apply text-xs font-semibold uppercase tracking-[0.28em] text-cyan-400;
+  .btn-ghost-light:hover {
+    border-color: #080505;
+    background-color: #f8f8f9;
+  }
+
+  /* —— Surface primitives —— */
+  .card-dark {
+    @apply rounded-2xl border border-[#2F3340] bg-[#131316];
+  }
+
+  .card-light {
+    @apply rounded-2xl border border-[#E5E5E8] bg-[#F8F8F9];
+  }
+
+  /* —— Shared section shell —— */
+  .shell {
+    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
   }
 }
 
-/* Custom Scrollbar */
+/* Custom scrollbar — obsidian track, cool slate thumb */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #080505;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #22d3ee, #2563eb);
+  background: #2f3340;
   border-radius: 9999px;
-  border: 2px solid #020617;
+  border: 2px solid #080505;
 }
 
-/* Subtle Architectural Grid Mesh */
-.bg-mesh {
+::-webkit-scrollbar-thumb:hover {
+  background: #6e7687;
+}
+
+/* Editorial grid texture for the dark hero */
+.bg-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(110, 118, 135, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 118, 135, 0.1) 1px, transparent 1px);
+  background-size: 72px 72px;
   mask-image: radial-gradient(
-    ellipse 85% 65% at 50% 0%,
-    black 35%,
-    transparent 85%
+    ellipse 80% 80% at 50% 0%,
+    black 20%,
+    transparent 78%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse 85% 65% at 50% 0%,
-    black 35%,
-    transparent 85%
+    ellipse 80% 80% at 50% 0%,
+    black 20%,
+    transparent 78%
   );
 }
 
-/* Hide horizontal scroll flicker */
+/* Hide horizontal scrollbars on filter rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

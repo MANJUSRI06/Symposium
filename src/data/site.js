@@ -1,17 +1,17 @@
-// Central content & link configuration for ARIVOLI'26.
+// Central content & link configuration for ARIVOLI'27.
 export const SITE = {
   name: "ARIVOLI'27",
   subtitle: "National Level Technical Symposium",
   college: "Knowledge Institute of Technology (KIOT)",
-  dateLabel: "January 21, 2027",
-  dateShort: "Jan 21, 2027",
+  dateLabel: "January 21",
+  dateShort: "January 21",
   dateBadge: "Jan 21",
-  // 09:00 AM IST (UTC+5:30) on Jan 21, 2027
+  // 09:00 AM IST (UTC+5:30) on January 21
   dateISO: "2027-01-21T09:00:00+05:30",
-  venue: "KIOT Campus, Salem",
+  venue: "Knowledge Institute of Technology (KIOT)",
+  venueCity: "KIOT Campus, Salem",
   registerUrl: "https://forms.gle/93B2gCwQx7P7Qi9Z7",
-  brochureUrl: "#",
-  email: "arivoli2k26@kiot.ac.in",
+  email: "arivoli2k27@kiot.ac.in",
   departments: ["CSE", "IT", "CSBS", "AND", "AI&DS"],
 };
 

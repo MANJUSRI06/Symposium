@@ -11,18 +11,18 @@ import {
   Puzzle,
   Briefcase,
   Megaphone,
-  Gamepad2,
+  History,
 } from "lucide-react";
 
 export const CATEGORIES = [
-  { id: "all", label: "All" },
+  { id: "all", label: "All Events" },
   { id: "technical", label: "Technical Events" },
   { id: "workshops", label: "Workshops" },
   { id: "nonTechnical", label: "Non-Technical Events" },
 ];
 
 export const EVENTS = [
-  // ───────── Technical Events ─────────
+  // ————————— Technical Events —————————
   {
     id: "ai-arena",
     category: "technical",
@@ -74,7 +74,7 @@ export const EVENTS = [
       "Participants will be given a theme or idea and must transform it into a functional website using AI tools. The challenge is to turn creative prompts into an actual website with a suitable design and working features.",
   },
 
-  // ───────── Workshops ─────────
+  // ————————— Workshops —————————
   {
     id: "agentx",
     category: "workshops",
@@ -109,7 +109,7 @@ export const EVENTS = [
       "Go beyond theory and explore the world of computer networking! Gain hands-on experience with network configuration, understand networking fundamentals, and learn to troubleshoot common connectivity issues through practical demonstrations and real-world activities. Learn, connect, configure, and troubleshoot!",
   },
 
-  // ───────── Non-Technical Events ─────────
+  // ————————— Non-Technical Events —————————
   {
     id: "memory-heist",
     category: "nonTechnical",
@@ -151,13 +151,13 @@ export const EVENTS = [
       "A twist on the classic pitch challenge — teams will be handed an unusual product they must rebrand, package and sell with a creative marketing campaign. Present a product story, slogan, and pricing strategy to convince the judges and win the deal!",
   },
   {
-    id: "rapid-rush",
+    id: "failure-museum",
     category: "nonTechnical",
-    title: "Rapid Rush",
-    tagline: "60 Seconds. One Shot. Total Fun.",
-    teamSize: "2 Members",
-    icon: Gamepad2,
+    title: "Failure Museum",
+    tagline: "Every Failure Is a Lesson Worth Sharing",
+    teamSize: "Individual / Team of 2",
+    icon: History,
     description:
-      "A collection of quick-fire mini challenges, each lasting 60 seconds! Teams rotate through fun physical and mental tasks — speed, balance, memory and teamwork decide who takes the title. Blink and you might miss it!",
+      "Step into the museum where failure becomes the exhibit. Teams present a real-world failure story from technology, business or history, break down what went wrong, and pitch the fix they would design today. Curiosity, storytelling and insight decide the best exhibit — prove that the best lessons are learned in reverse.",
   },
 ];
