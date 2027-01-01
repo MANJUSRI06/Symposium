@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "../data/site";
 
 const Navbar = () => {
@@ -100,16 +100,6 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <a
-            href={SITE.registerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary hidden !px-5 !py-2.5 !text-xs md:inline-flex"
-          >
-            REGISTER
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-
           <button
             type="button"
             onClick={() => setIsOpen((v) => !v)}
@@ -161,16 +151,6 @@ const Navbar = () => {
                 );
               })}
             </div>
-            <a
-              href={SITE.registerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="btn-primary mt-4 w-full"
-            >
-              REGISTER NOW
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
           </motion.div>
         )}
       </AnimatePresence>

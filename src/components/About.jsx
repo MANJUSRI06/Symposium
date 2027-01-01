@@ -101,10 +101,10 @@ const About = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
-            className="bg-[#F8F8F9] px-5 py-6 sm:px-7"
+            className="flex flex-col bg-[#F8F8F9] px-5 py-6 sm:px-7"
           >
             <dt className="eyebrow eyebrow-light order-2 mt-2">{fact.label}</dt>
-            <dd className="font-display text-3xl font-bold tracking-[-0.03em] text-[#080505] sm:text-4xl">
+            <dd className="order-1 font-display text-3xl font-bold tracking-[-0.03em] text-[#080505] sm:text-4xl">
               {fact.value}
             </dd>
           </motion.div>
