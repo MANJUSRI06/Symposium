@@ -232,46 +232,58 @@ const Hero = () => {
                 : "opacity-100"
             }`}
           >
-            <motion.button
-              type="button"
-              onClick={enterSite}
-              disabled={entryStage !== "waiting"}
-              autoFocus
-              aria-label="Clap to enter ARIVOLI'27"
-              className="rounded-full border border-white/15 bg-white/[0.03] p-8 text-white shadow-[0_0_60px_rgba(45,107,255,0.12)] transition-colors hover:border-[#2D6BFF]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D6BFF] disabled:cursor-default"
-              whileHover={entryStage === "waiting" ? { scale: 1.06 } : undefined}
-              whileTap={entryStage === "waiting" ? { scale: 0.94 } : undefined}
-            >
-              <motion.span
-                animate={
-                  entryStage === "waiting"
-                    ? { y: [0, -4, 0] }
-                    : { y: 0, scale: 1.08 }
-                }
-                transition={{
-                  duration: entryStage === "waiting" ? 1.4 : 0.2,
-                  repeat: entryStage === "waiting" ? Infinity : 0,
-                  ease: "easeInOut",
-                }}
-                className="block"
+            <div className="flex flex-col items-center">
+              <motion.button
+                type="button"
+                onClick={enterSite}
+                disabled={entryStage !== "waiting"}
+                autoFocus
+                aria-label="Clap to enter ARIVOLI'27"
+                className="rounded-full border border-white/15 bg-white/[0.03] p-8 text-white shadow-[0_0_60px_rgba(45,107,255,0.12)] transition-colors hover:border-[#2D6BFF]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D6BFF] disabled:cursor-default"
+                whileHover={entryStage === "waiting" ? { scale: 1.06 } : undefined}
+                whileTap={entryStage === "waiting" ? { scale: 0.94 } : undefined}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 32 32"
-                  className={`h-16 w-16 transition-[color,fill] duration-300 ${
-                    entryStage === "waiting" ? "text-white" : "text-[#2D6BFF]"
-                  }`}
+                <motion.span
+                  animate={
+                    entryStage === "waiting"
+                      ? { y: [0, -4, 0] }
+                      : { y: 0, scale: 1.08 }
+                  }
+                  transition={{
+                    duration: entryStage === "waiting" ? 1.4 : 0.2,
+                    repeat: entryStage === "waiting" ? Infinity : 0,
+                    ease: "easeInOut",
+                  }}
+                  className="block"
                 >
-                  <path
-                    d="M8 16V7a2 2 0 0 1 4 0v9V5a2 2 0 0 1 4 0v11V4a2 2 0 0 1 4 0v12V7a2 2 0 0 1 4 0v11a8 8 0 0 1-8 8h-2.5a8 8 0 0 1-6.1-2.8l-4-4.6a2.2 2.2 0 0 1 3.3-2.9L8 19z"
-                    fill={entryStage === "waiting" ? "none" : "currentColor"}
-                    stroke="currentColor"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-              </motion.span>
-            </motion.button>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 32 32"
+                    className={`h-16 w-16 transition-[color,fill] duration-300 ${
+                      entryStage === "waiting" ? "text-white" : "text-[#2D6BFF]"
+                    }`}
+                  >
+                    <path
+                      d="M8 16V7a2 2 0 0 1 4 0v9V5a2 2 0 0 1 4 0v11V4a2 2 0 0 1 4 0v12V7a2 2 0 0 1 4 0v11a8 8 0 0 1-8 8h-2.5a8 8 0 0 1-6.1-2.8l-4-4.6a2.2 2.2 0 0 1 3.3-2.9L8 19z"
+                      fill={entryStage === "waiting" ? "none" : "currentColor"}
+                      stroke="currentColor"
+                      strokeLinejoin="round"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                </motion.span>
+              </motion.button>
+              {entryStage === "waiting" && (
+                <motion.p
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
+                  className="mt-5 font-mono text-xs font-medium uppercase tracking-[0.28em] text-white"
+                >
+                  Tap it
+                </motion.p>
+              )}
+            </div>
           </div>,
           document.body,
         )}

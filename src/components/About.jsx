@@ -5,6 +5,7 @@ import { SITE } from "../data/site";
 const ACCREDITATIONS = [
   { image: "/NAAC.png", label: "NAAC A Grade" },
   { image: "/nba-logo.png", label: "NBA" },
+  { image: "/qsigauge.jpg", label: "QS I-Gauge" },
   { image: "/idealab.png", label: "Idea Lab" },
   { image: "/istart.png", label: "iStart" },
   { image: "/IIC.png", label: "Institution's Innovation Council" },
@@ -126,7 +127,7 @@ const About = () => (
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-4 items-start gap-x-2 gap-y-4 px-4 sm:gap-x-3 sm:px-8 lg:grid-cols-8">
+        <div className="mt-5 grid grid-cols-4 items-start gap-x-2 gap-y-4 px-4 sm:grid-cols-5 sm:gap-x-3 sm:px-8 lg:grid-cols-9">
           {ACCREDITATIONS.map((item) => (
             <div
               key={item.label}
