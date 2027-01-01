@@ -42,14 +42,14 @@ const Hero = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        audio.volume = entry.isIntersecting ? 0.5 : 0.12;
+        audio.volume = entry.isIntersecting ? 0.2 : 0.08;
       },
       { threshold: 0.15 },
     );
 
     const bounds = hero.getBoundingClientRect();
     audio.volume =
-      bounds.bottom > 0 && bounds.top < window.innerHeight ? 0.5 : 0.12;
+      bounds.bottom > 0 && bounds.top < window.innerHeight ? 0.2 : 0.08;
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
@@ -128,7 +128,7 @@ const Hero = () => {
         ref={audioRef}
         src="/arivoli.mpeg"
         loop
-        preload="none"
+        preload="auto"
         aria-hidden="true"
       />
 

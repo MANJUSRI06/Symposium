@@ -16,9 +16,9 @@ import {
 
 export const CATEGORIES = [
   { id: "all", label: "All Events" },
-  { id: "technical", label: "Technical Events" },
+  { id: "technical", label: "Technical" },
   { id: "workshops", label: "Workshops" },
-  { id: "nonTechnical", label: "Non-Technical Events" },
+  { id: "nonTechnical", label: "Non-Technical" },
 ];
 
 export const EVENTS = [
