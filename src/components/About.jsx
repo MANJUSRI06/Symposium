@@ -136,7 +136,7 @@ const About = () => (
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F8F8F9] to-transparent sm:w-16"
             aria-hidden="true"
           />
-          <div className="group flex w-max animate-marquee items-start gap-5 pr-5 hover:[animation-play-state:paused] sm:gap-10 sm:pr-10">
+          <div className="group flex w-max animate-marquee items-start gap-3 pr-3 hover:[animation-play-state:paused] sm:gap-6 sm:pr-6">
             {[...ACCREDITATIONS, ...ACCREDITATIONS].map((item, index) => (
               <div
                 key={`${item.label}-${index}`}
