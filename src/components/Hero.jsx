@@ -59,7 +59,6 @@ const Hero = () => {
 
         .center-script-overlay {
           font-family: 'Allura', 'Brush Script MT', cursive;
-          transform: rotate(-4deg);
         }
       `}</style>
 
@@ -94,7 +93,7 @@ const Hero = () => {
 
           <span
             aria-hidden="true"
-            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] whitespace-nowrap text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-none text-white/90 sm:text-[clamp(2rem,4.4vw,3.6rem)]"
+            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] rotate-[-4deg] whitespace-nowrap text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-none text-white/90 sm:text-[clamp(2rem,4.4vw,3.6rem)]"
           >
             Where Ideas Ignite
           </span>
