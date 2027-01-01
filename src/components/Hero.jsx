@@ -25,7 +25,6 @@ const EASE = [0.16, 1, 0.3, 1];
 const Hero = () => {
   const heroRef = useRef(null);
   const audioRef = useRef(null);
-  const [isHeroVisible, setIsHeroVisible] = useState(false);
   const [isMusicEnabled, setIsMusicEnabled] = useState(true);
   const [musicRetry, setMusicRetry] = useState(0);
   const [musicState, setMusicState] = useState("paused");
@@ -38,19 +37,19 @@ const Hero = () => {
 
   useEffect(() => {
     const hero = heroRef.current;
-    if (!hero) return;
+    const audio = audioRef.current;
+    if (!hero || !audio) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsHeroVisible(entry.isIntersecting);
-        if (!entry.isIntersecting) {
-          audioRef.current?.pause();
-          setMusicState("paused");
-        }
+        audio.volume = entry.isIntersecting ? 0.5 : 0.12;
       },
       { threshold: 0.15 },
     );
 
+    const bounds = hero.getBoundingClientRect();
+    audio.volume =
+      bounds.bottom > 0 && bounds.top < window.innerHeight ? 0.5 : 0.12;
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
@@ -59,8 +58,7 @@ const Hero = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.volume = 0.12;
-    if (!isHeroVisible || !isMusicEnabled) {
+    if (!isMusicEnabled) {
       audio.pause();
       return;
     }
@@ -88,22 +86,36 @@ const Hero = () => {
       }
     };
 
-    const retryAfterInteraction = () => {
+    const retryAfterInteraction = (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("#events")
+      ) {
+        return;
+      }
       if (!playbackBlocked) return;
       playbackBlocked = false;
       void startPlayback();
     };
+    const stopPlayback = () => {
+      cancelled = true;
+      audio.pause();
+      setIsMusicEnabled(false);
+      setMusicState("paused");
+    };
 
     document.addEventListener("pointerdown", retryAfterInteraction);
     document.addEventListener("keydown", retryAfterInteraction);
+    window.addEventListener("arivoli:stop-music", stopPlayback);
     void startPlayback();
     return () => {
       cancelled = true;
       document.removeEventListener("pointerdown", retryAfterInteraction);
       document.removeEventListener("keydown", retryAfterInteraction);
+      window.removeEventListener("arivoli:stop-music", stopPlayback);
       audio.pause();
     };
-  }, [isHeroVisible, isMusicEnabled, musicRetry]);
+  }, [isMusicEnabled, musicRetry]);
 
   return (
     <section
@@ -171,22 +183,21 @@ const Hero = () => {
           JAN 21 &bull; KIOT
         </p>
 
-        {/* Center Massive Block "ARIVOLI" + Flat Subtle Responsive Script */}
+        {/* Center Massive Block "ARIVOLI" with a compact signature above it */}
         <div className="relative my-5 flex w-full justify-center select-none sm:my-8">
           <div className="flex w-fit max-w-full flex-col items-end">
+            <span
+              aria-hidden="true"
+              className="center-script-overlay relative z-10 -mb-2 w-[60%] rotate-[-5deg] whitespace-nowrap text-right text-[clamp(1.125rem,5vw,1.5rem)] font-normal leading-none text-white/90 sm:text-[clamp(1.5rem,3.2vw,2.75rem)]"
+            >
+              Where Ideas Ignite
+            </span>
             <h1
               id="hero-title"
               className="arivoli-cinema-word max-w-full text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
             >
               ARIVOLI
             </h1>
-
-            <span
-              aria-hidden="true"
-              className="center-script-overlay relative z-10 -mt-3 max-w-[90vw] rotate-[-5deg] whitespace-nowrap text-[clamp(1.125rem,5vw,1.5rem)] font-normal leading-none text-white/90 sm:text-[clamp(1.5rem,3.2vw,2.75rem)]"
-            >
-              Where Ideas Ignite
-            </span>
           </div>
         </div>
 

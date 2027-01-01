@@ -28,7 +28,7 @@ const CATEGORY_LONG = {
 const EASE = [0.22, 1, 0.36, 1];
 const EVENT_CATEGORIES = CATEGORIES.filter((category) => category.id !== "all");
 
-const Events = () => {
+const Events = ({ onStopMusic }) => {
   const [activeCategory, setActiveCategory] = useState("technical");
   const [selectedEvent, setSelectedEvent] = useState(null);
 
@@ -56,6 +56,12 @@ const Events = () => {
     ];
   const nextCategory =
     EVENT_CATEGORIES[(activeCategoryIndex + 1) % EVENT_CATEGORIES.length];
+
+  const changeCategory = (categoryId) => {
+    if (categoryId === activeCategory) return;
+    onStopMusic();
+    setActiveCategory(categoryId);
+  };
 
   return (
     <section
@@ -106,7 +112,7 @@ const Events = () => {
                   role="tab"
                   aria-selected={isActive}
                   aria-controls="event-grid"
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={() => changeCategory(cat.id)}
                   className={`relative isolate shrink-0 rounded-full border px-2 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none sm:px-4 sm:py-2.5 sm:text-sm ${
                     isActive
                       ? "border-[#2D6BFF] text-white"
@@ -226,7 +232,10 @@ const Events = () => {
                     <div className="flex flex-wrap items-center gap-2 border-t border-[#2F3340] pt-4">
                       <button
                         type="button"
-                        onClick={() => setSelectedEvent(event)}
+                        onClick={() => {
+                          onStopMusic();
+                          setSelectedEvent(event);
+                        }}
                         className="inline-flex items-center gap-1.5 rounded-full border border-[#2F3340] bg-[#080505] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F4F4] transition-colors hover:border-[#6E7687]"
                       >
                         Details
@@ -257,7 +266,7 @@ const Events = () => {
         >
           <button
             type="button"
-            onClick={() => setActiveCategory(previousCategory.id)}
+            onClick={() => changeCategory(previousCategory.id)}
             aria-label={`Previous category: ${previousCategory.label}`}
             className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm"
           >
@@ -266,7 +275,7 @@ const Events = () => {
           </button>
           <button
             type="button"
-            onClick={() => setActiveCategory(nextCategory.id)}
+            onClick={() => changeCategory(nextCategory.id)}
             aria-label={`Next category: ${nextCategory.label}`}
             className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#2F3340] px-3 py-2.5 text-center text-xs font-semibold text-[#A6A5AA] transition-colors hover:border-[#6E7687] hover:text-white sm:text-sm"
           >
