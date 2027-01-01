@@ -32,9 +32,19 @@ const Hero = () => {
       aria-labelledby="hero-title"
     >
       <style>{`
-        @keyframes hoverBeamOnce {
-          0% { background-position: 140% 50%; }
-          100% { background-position: 0% 50%; }
+        @keyframes arivoliSpotlight {
+          0%, 78%, 100% {
+            background-position: 0% 50%;
+            transform: scale(1);
+          }
+          84% {
+            background-position: 100% 50%;
+            transform: scale(1.02);
+          }
+          92% {
+            background-position: 0% 50%;
+            transform: scale(1);
+          }
         }
 
         .arivoli-cinema-word {
@@ -44,16 +54,11 @@ const Hero = () => {
           background-position: 0% 50%;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .arivoli-cinema-word:hover {
-          animation: hoverBeamOnce 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
-          transform: scale(1.02);
+          animation: arivoliSpotlight 8s ease-in-out infinite;
         }
 
         .center-script-overlay {
-          font-family: 'Great Vibes', 'Brush Script MT', cursive;
+          font-family: 'Allura', 'Brush Script MT', cursive;
           transform: rotate(-4deg);
         }
       `}</style>
@@ -82,14 +87,14 @@ const Hero = () => {
         <div className="relative my-5 flex w-full items-center justify-center select-none sm:my-8">
           <h1
             id="hero-title"
-            className="arivoli-cinema-word max-w-full cursor-pointer text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
+            className="arivoli-cinema-word max-w-full text-[clamp(3.25rem,18vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[clamp(4rem,12vw,10.5rem)]"
           >
             ARIVOLI
           </h1>
 
           <span
             aria-hidden="true"
-            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] whitespace-nowrap text-[clamp(0.9rem,3vw,2.4rem)] font-normal leading-none text-white/75 sm:text-[clamp(1.25rem,4.4vw,3.6rem)]"
+            className="center-script-overlay pointer-events-none absolute left-1/2 top-1/2 max-w-[90vw] -translate-x-1/2 -translate-y-[38%] whitespace-nowrap text-[clamp(1.75rem,8vw,2.25rem)] font-normal leading-none text-white/90 sm:text-[clamp(2rem,4.4vw,3.6rem)]"
           >
             Where Ideas Ignite
           </span>
@@ -107,7 +112,7 @@ const Hero = () => {
 
         {/* Inline Live Countdown & Hardcoded Stats */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white sm:mt-5 sm:gap-x-6 sm:text-xs">
-          <span>
+          <span className="font-semibold text-[#F4C969] drop-shadow-[0_0_10px_rgba(244,201,105,0.35)]">
             {pad(timeLeft.days)}D : {pad(timeLeft.hours)}H :{" "}
             {pad(timeLeft.minutes)}M : {pad(timeLeft.seconds)}S
           </span>

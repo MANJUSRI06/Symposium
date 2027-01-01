@@ -2,7 +2,7 @@
 export const SITE = {
   name: "ARIVOLI'27",
   subtitle: "National Level Technical Symposium",
-  college: "Knowledge Institute of Technology (KIOT)",
+  college: "Knowledge Institute of Technology",
   dateLabel: "January 21",
   dateShort: "January 21",
   dateBadge: "Jan 21",

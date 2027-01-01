@@ -117,44 +117,34 @@ const About = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="mt-6 overflow-hidden rounded-2xl border border-[#E5E5E8] bg-[#F8F8F9] py-6 sm:py-7"
+        className="mt-6 overflow-hidden rounded-2xl border border-[#E5E5E8] bg-[#F8F8F9] py-5 sm:py-7"
       >
-        <div className="flex items-center gap-2 px-6 sm:px-8">
+        <div className="flex items-center gap-2 whitespace-nowrap px-4 sm:px-8">
           <Award className="h-3.5 w-3.5 text-[#080505]" aria-hidden="true" />
-          <p className="eyebrow eyebrow-light">
+          <p className="eyebrow eyebrow-light text-[10px] tracking-[0.12em] sm:text-[11px] sm:tracking-[0.22em]">
             Accreditations &amp; Recognitions
           </p>
         </div>
 
-        <div className="relative mt-5 overflow-hidden">
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#F8F8F9] to-transparent"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#F8F8F9] to-transparent"
-            aria-hidden="true"
-          />
-          <div className="flex w-max animate-marquee items-center gap-10 pr-10">
-            {[...ACCREDITATIONS, ...ACCREDITATIONS].map((item, index) => (
-              <div
-                key={`${item.label}-${index}`}
-                className="flex flex-shrink-0 flex-col items-center gap-2.5"
-              >
-                <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-[#E5E5E8] bg-white p-2 sm:h-[4.5rem] sm:w-[4.5rem]">
-                  <img
-                    loading="lazy"
-                    src={item.image}
-                    alt={item.label}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <span className="max-w-[8rem] text-center text-[11px] font-medium leading-tight text-[#4F4C53]">
-                  {item.label}
-                </span>
+        <div className="mt-5 grid grid-cols-4 items-start gap-x-2 gap-y-4 px-4 sm:gap-x-3 sm:px-8 lg:grid-cols-8">
+          {ACCREDITATIONS.map((item) => (
+            <div
+              key={item.label}
+              className="flex min-w-0 flex-col items-center gap-2"
+            >
+              <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#E5E5E8] bg-white p-1.5 sm:h-16 sm:w-16 sm:p-2">
+                <img
+                  loading="lazy"
+                  src={item.image}
+                  alt={item.label}
+                  className="h-full w-full object-contain"
+                />
               </div>
-            ))}
-          </div>
+              <span className="max-w-full break-words text-center text-[9px] font-medium leading-tight text-[#4F4C53] sm:text-[10px]">
+                {item.label}
+              </span>
+            </div>
+          ))}
         </div>
       </motion.div>
     </div>

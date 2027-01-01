@@ -76,7 +76,7 @@ const Events = () => {
           <div
             role="tablist"
             aria-label="Event categories"
-            className="no-scrollbar -mx-5 mt-8 flex items-center gap-1 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            className="mt-8 flex flex-wrap items-center justify-center gap-2"
           >
             {CATEGORIES.filter((c) => c.id !== "all").map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -88,7 +88,7 @@ const Events = () => {
                   aria-selected={isActive}
                   aria-controls="event-grid"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`relative isolate shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none ${
+                  className={`relative isolate shrink-0 rounded-full px-2 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none sm:px-4 sm:py-2.5 sm:text-sm ${
                     isActive ? "text-white" : "text-[#A6A5AA] hover:text-white"
                   }`}
                 >
