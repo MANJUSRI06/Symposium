@@ -4,7 +4,6 @@ import { createPortal } from "react-dom";
 import {
   ArrowDown,
   ArrowUpRight,
-  Hand,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -27,6 +26,7 @@ const EASE = [0.16, 1, 0.3, 1];
 const Hero = () => {
   const heroRef = useRef(null);
   const audioRef = useRef(null);
+  const clapContextRef = useRef(null);
   const startPlaybackRef = useRef(null);
   const enteredSiteRef = useRef(false);
   const entryTimerRef = useRef(null);
@@ -36,11 +36,71 @@ const Hero = () => {
   const [entryStage, setEntryStage] = useState("waiting");
   const [timeLeft, setTimeLeft] = useState(() => getRemaining(TARGET_DATE));
 
+  const playEntryClap = () => {
+    const AudioContextConstructor =
+      window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) return;
+
+    try {
+      const context =
+        clapContextRef.current ||
+        (clapContextRef.current = new AudioContextConstructor());
+      void context
+        .resume()
+        .then(() => {
+          const sampleRate = context.sampleRate;
+          const duration = 0.2;
+          const buffer = context.createBuffer(
+            1,
+            Math.ceil(sampleRate * duration),
+            sampleRate,
+          );
+          const samples = buffer.getChannelData(0);
+          const bursts = [0, 0.024, 0.052];
+          const strengths = [1, 0.55, 0.3];
+
+          for (let i = 0; i < samples.length; i += 1) {
+            const time = i / sampleRate;
+            let envelope = 0;
+            for (let burst = 0; burst < bursts.length; burst += 1) {
+              const elapsed = time - bursts[burst];
+              if (elapsed >= 0) {
+                envelope += strengths[burst] * Math.exp(-elapsed * 85);
+              }
+            }
+            samples[i] = (Math.random() * 2 - 1) * envelope;
+          }
+
+          const source = context.createBufferSource();
+          const highPass = context.createBiquadFilter();
+          const lowPass = context.createBiquadFilter();
+          const gain = context.createGain();
+          source.buffer = buffer;
+          highPass.type = "highpass";
+          highPass.frequency.value = 650;
+          lowPass.type = "lowpass";
+          lowPass.frequency.value = 7000;
+          gain.gain.value = 0.28;
+          source.connect(highPass);
+          highPass.connect(lowPass);
+          lowPass.connect(gain);
+          gain.connect(context.destination);
+          source.start();
+        })
+        .catch((error) => {
+          console.error("Unable to play the entry clap sound.", error);
+        });
+    } catch (error) {
+      console.error("Unable to create the entry clap sound.", error);
+    }
+  };
+
   const enterSite = () => {
     if (enteredSiteRef.current) return;
 
     enteredSiteRef.current = true;
     setEntryStage("activated");
+    playEntryClap();
     void startPlaybackRef.current?.();
     entryTimerRef.current = window.setTimeout(() => {
       setEntryStage("revealing");
@@ -48,7 +108,7 @@ const Hero = () => {
         () => setEntryStage("entered"),
         200,
       );
-    }, 250);
+    }, 300);
   };
 
   useEffect(() => {
@@ -195,15 +255,21 @@ const Hero = () => {
                 }}
                 className="block"
               >
-                <Hand
+                <svg
                   aria-hidden="true"
-                  className={`h-16 w-16 transition-colors duration-300 ${
-                    entryStage === "waiting"
-                      ? "fill-transparent text-white"
-                      : "fill-[#2D6BFF] text-[#2D6BFF]"
+                  viewBox="0 0 32 32"
+                  className={`h-16 w-16 transition-[color,fill] duration-300 ${
+                    entryStage === "waiting" ? "text-white" : "text-[#2D6BFF]"
                   }`}
-                  strokeWidth={1.5}
-                />
+                >
+                  <path
+                    d="M8 16V7a2 2 0 0 1 4 0v9V5a2 2 0 0 1 4 0v11V4a2 2 0 0 1 4 0v12V7a2 2 0 0 1 4 0v11a8 8 0 0 1-8 8h-2.5a8 8 0 0 1-6.1-2.8l-4-4.6a2.2 2.2 0 0 1 3.3-2.9L8 19z"
+                    fill={entryStage === "waiting" ? "none" : "currentColor"}
+                    stroke="currentColor"
+                    strokeLinejoin="round"
+                    strokeWidth="1.5"
+                  />
+                </svg>
               </motion.span>
             </motion.button>
           </div>,
