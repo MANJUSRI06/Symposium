@@ -16,7 +16,7 @@ const Footer = () => (
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-[#A6A5AA] md:text-right">
           A National Level Technical Symposium hosted by the Departments of CSE,
-          IT, CSBS, AND and AI&amp;DS. Unleash your potential in the era of the
+          IT, CSBS and AI&amp;DS. Unleash your potential in the era of the
           technical world.
         </p>
       </div>
