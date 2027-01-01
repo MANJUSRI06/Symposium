@@ -28,7 +28,7 @@ const CATEGORY_LONG = {
 const EASE = [0.22, 1, 0.36, 1];
 const EVENT_CATEGORIES = CATEGORIES.filter((category) => category.id !== "all");
 
-const Events = ({ onStopMusic, onPauseMusic, onResumeMusic }) => {
+const Events = () => {
   const [activeCategory, setActiveCategory] = useState("technical");
   const [selectedEvent, setSelectedEvent] = useState(null);
 
@@ -59,7 +59,6 @@ const Events = ({ onStopMusic, onPauseMusic, onResumeMusic }) => {
 
   const changeCategory = (categoryId) => {
     if (categoryId === activeCategory) return;
-    onStopMusic();
     setActiveCategory(categoryId);
   };
 
@@ -232,10 +231,7 @@ const Events = ({ onStopMusic, onPauseMusic, onResumeMusic }) => {
                     <div className="flex flex-wrap items-center gap-2 border-t border-[#2F3340] pt-4">
                       <button
                         type="button"
-                        onClick={() => {
-                          onPauseMusic();
-                          setSelectedEvent(event);
-                        }}
+                        onClick={() => setSelectedEvent(event)}
                         className="inline-flex items-center gap-1.5 rounded-full border border-[#2F3340] bg-[#080505] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F4F4] transition-colors hover:border-[#6E7687]"
                       >
                         Details
@@ -289,10 +285,7 @@ const Events = ({ onStopMusic, onPauseMusic, onResumeMusic }) => {
         {selectedEvent && (
           <EventModal
             event={selectedEvent}
-            onClose={() => {
-              setSelectedEvent(null);
-              onResumeMusic();
-            }}
+            onClose={() => setSelectedEvent(null)}
           />
         )}
       </AnimatePresence>

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
 import {
   ArrowDown,
   ArrowUpRight,
+  Hand,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -25,10 +27,46 @@ const EASE = [0.16, 1, 0.3, 1];
 const Hero = () => {
   const heroRef = useRef(null);
   const audioRef = useRef(null);
+  const startPlaybackRef = useRef(null);
+  const enteredSiteRef = useRef(false);
+  const entryTimerRef = useRef(null);
   const [isMusicEnabled, setIsMusicEnabled] = useState(true);
   const [musicRetry, setMusicRetry] = useState(0);
   const [musicState, setMusicState] = useState("paused");
+  const [entryStage, setEntryStage] = useState("waiting");
   const [timeLeft, setTimeLeft] = useState(() => getRemaining(TARGET_DATE));
+
+  const enterSite = () => {
+    if (enteredSiteRef.current) return;
+
+    enteredSiteRef.current = true;
+    setEntryStage("activated");
+    void startPlaybackRef.current?.();
+    entryTimerRef.current = window.setTimeout(() => {
+      setEntryStage("revealing");
+      entryTimerRef.current = window.setTimeout(
+        () => setEntryStage("entered"),
+        200,
+      );
+    }, 250);
+  };
+
+  useEffect(() => {
+    return () => window.clearTimeout(entryTimerRef.current);
+  }, []);
+
+  useEffect(() => {
+    if (entryStage === "entered") return;
+
+    const appRoot = document.getElementById("root");
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    appRoot?.setAttribute("inert", "");
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      appRoot?.removeAttribute("inert");
+    };
+  }, [entryStage === "entered"]);
 
   useEffect(() => {
     const id = setInterval(() => setTimeLeft(getRemaining(TARGET_DATE)), 1000);
@@ -87,40 +125,21 @@ const Hero = () => {
     };
 
     const retryAfterInteraction = (event) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest("#events")
-      ) {
-        return;
-      }
       if (!playbackBlocked) return;
       playbackBlocked = false;
       void startPlayback();
     };
-    const stopPlayback = () => {
-      cancelled = true;
-      audio.pause();
-      setIsMusicEnabled(false);
-      setMusicState("paused");
-    };
-    const pausePlayback = () => {
-      audio.pause();
-      setMusicState("paused");
-    };
-
+    startPlaybackRef.current = startPlayback;
     document.addEventListener("pointerdown", retryAfterInteraction);
     document.addEventListener("keydown", retryAfterInteraction);
-    window.addEventListener("arivoli:stop-music", stopPlayback);
-    window.addEventListener("arivoli:pause-music", pausePlayback);
-    window.addEventListener("arivoli:resume-music", startPlayback);
-    void startPlayback();
+    if (enteredSiteRef.current) void startPlayback();
     return () => {
       cancelled = true;
+      if (startPlaybackRef.current === startPlayback) {
+        startPlaybackRef.current = null;
+      }
       document.removeEventListener("pointerdown", retryAfterInteraction);
       document.removeEventListener("keydown", retryAfterInteraction);
-      window.removeEventListener("arivoli:stop-music", stopPlayback);
-      window.removeEventListener("arivoli:pause-music", pausePlayback);
-      window.removeEventListener("arivoli:resume-music", startPlayback);
       audio.pause();
     };
   }, [isMusicEnabled, musicRetry]);
@@ -139,6 +158,57 @@ const Hero = () => {
         preload="auto"
         aria-hidden="true"
       />
+
+      {entryStage !== "entered" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Enter ARIVOLI'27"
+            aria-hidden={entryStage === "revealing"}
+            className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#080505] transition-opacity duration-200 ${
+              entryStage === "revealing"
+                ? "pointer-events-none opacity-0"
+                : "opacity-100"
+            }`}
+          >
+            <motion.button
+              type="button"
+              onClick={enterSite}
+              disabled={entryStage !== "waiting"}
+              autoFocus
+              aria-label="Clap to enter ARIVOLI'27"
+              className="rounded-full border border-white/15 bg-white/[0.03] p-8 text-white shadow-[0_0_60px_rgba(45,107,255,0.12)] transition-colors hover:border-[#2D6BFF]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D6BFF] disabled:cursor-default"
+              whileHover={entryStage === "waiting" ? { scale: 1.06 } : undefined}
+              whileTap={entryStage === "waiting" ? { scale: 0.94 } : undefined}
+            >
+              <motion.span
+                animate={
+                  entryStage === "waiting"
+                    ? { y: [0, -4, 0] }
+                    : { y: 0, scale: 1.08 }
+                }
+                transition={{
+                  duration: entryStage === "waiting" ? 1.4 : 0.2,
+                  repeat: entryStage === "waiting" ? Infinity : 0,
+                  ease: "easeInOut",
+                }}
+                className="block"
+              >
+                <Hand
+                  aria-hidden="true"
+                  className={`h-16 w-16 transition-colors duration-300 ${
+                    entryStage === "waiting"
+                      ? "fill-transparent text-white"
+                      : "fill-[#2D6BFF] text-[#2D6BFF]"
+                  }`}
+                  strokeWidth={1.5}
+                />
+              </motion.span>
+            </motion.button>
+          </div>,
+          document.body,
+        )}
 
       <style>{`
         @keyframes arivoliSpotlight {

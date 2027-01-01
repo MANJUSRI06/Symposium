@@ -20,18 +20,6 @@ const LoadingPlaceholder = () => (
 );
 
 function App() {
-  const stopMusic = () => {
-    window.dispatchEvent(new Event("arivoli:stop-music"));
-  };
-
-  const pauseMusic = () => {
-    window.dispatchEvent(new Event("arivoli:pause-music"));
-  };
-
-  const resumeMusic = () => {
-    window.dispatchEvent(new Event("arivoli:resume-music"));
-  };
-
   return (
     <div className="relative min-h-screen overflow-x-hidden font-sans text-[#A6A5AA] antialiased">
       {/* Solid dark canvas behind everything */}
@@ -42,11 +30,7 @@ function App() {
         <main>
           <Hero />
           <Suspense fallback={<LoadingPlaceholder />}>
-            <Events
-              onStopMusic={stopMusic}
-              onPauseMusic={pauseMusic}
-              onResumeMusic={resumeMusic}
-            />
+            <Events />
             <Schedule />
             <About />
             <Contact />
