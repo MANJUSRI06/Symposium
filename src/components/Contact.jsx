@@ -4,7 +4,7 @@ import { SITE } from "../data/site";
 
 const COORDINATORS = [
   { name: "Praveen Kumar", phone: "6383372670" },
-  { name: "Dhivya Shree", phone: "9361093737" },
+  { name: "Dhivya Shree", phone: "9361039737" },
   { name: "Rajvenkadam", phone: "9629798166" },
   { name: "Poovarasan", phone: "6374010855" },
 ];
