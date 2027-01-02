@@ -68,7 +68,7 @@ export const EVENTS = [
     category: "technical",
     title: "PROMPT TO PIXEL",
     tagline: "Ideas to Websites Using AI",
-    teamSize: "2–4 Members",
+    teamSize: "Individual",
     icon: Sparkles,
     description:
       "Participants will be given a theme or idea and must transform it into a functional website using AI tools. The challenge is to turn creative prompts into an actual website with a suitable design and working features.",
@@ -145,7 +145,7 @@ export const EVENTS = [
     category: "nonTechnical",
     title: "SELL ME THIS!",
     tagline: "Brand an Unusual Product",
-    teamSize: "2–3 Members",
+    teamSize: "1-2 Members",
     icon: Megaphone,
     description:
       "A twist on the classic pitch challenge — teams will be handed an unusual product they must rebrand, package and sell with a creative marketing campaign. Present a product story, slogan, and pricing strategy to convince the judges and win the deal!",
@@ -155,7 +155,7 @@ export const EVENTS = [
     category: "nonTechnical",
     title: "Failure Museum",
     tagline: "Every Failure Is a Lesson Worth Sharing",
-    teamSize: "Individual / Team of 2",
+    teamSize: "2-3 Members",
     icon: History,
     description:
       "Step into the museum where failure becomes the exhibit. Teams present a real-world failure story from technology, business or history, break down what went wrong, and pitch the fix they would design today. Curiosity, storytelling and insight decide the best exhibit — prove that the best lessons are learned in reverse.",
